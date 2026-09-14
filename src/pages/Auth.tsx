@@ -9,7 +9,6 @@ import { useToast } from "@/hooks/use-toast";
 import { Heart, Mail, Lock, ArrowLeft, Check, Clock, Users, Globe, Calendar, ShieldCheck, Info } from "lucide-react";
 import { Link } from "react-router-dom";
 import { z } from "zod";
-import { InputOTP, InputOTPGroup, InputOTPSlot } from "@/components/ui/input-otp";
 
 const emailSchema = z.string().email("Voer een geldig e-mailadres in");
 const passwordSchema = z.string()
@@ -27,7 +26,7 @@ const trainingHighlights = [
   "Certificaat van deelname",
 ];
 
-type ResetStep = "email" | "otp" | "newPassword" | "success";
+type ResetStep = "email" | "success";
 
 const Auth = () => {
   const [searchParams] = useSearchParams();
@@ -40,9 +39,6 @@ const Auth = () => {
   const [email, setEmail] = useState(inviteEmail);
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
-  const [otpCode, setOtpCode] = useState("");
-  const [newPassword, setNewPassword] = useState("");
-  const [confirmNewPassword, setConfirmNewPassword] = useState("");
   const [loading, setLoading] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const navigate = useNavigate();
@@ -163,92 +159,24 @@ const Auth = () => {
 
     setLoading(true);
     try {
-      const { data, error } = await supabase.functions.invoke("send-reset-otp", {
-        body: { email: email.trim(), action: "request" },
+      const { error } = await supabase.auth.resetPasswordForEmail(email.trim(), {
+        redirectTo: `${window.location.origin}/reset-password`,
       });
 
       if (error) throw error;
-      if (data?.error) throw new Error(data.error);
 
       toast({
-        title: "Code verzonden",
-        description: "Controleer je inbox voor de 6-cijferige code.",
+        title: "Herstellink verzonden",
+        description: "Controleer je inbox en open de link om een nieuw wachtwoord te kiezen.",
       });
-      setResetStep("otp");
-    } catch {
-      // The reset code is created before the email provider is called. Keep the
-      // flow accessible when email delivery is temporarily unavailable.
-      setResetStep("otp");
-      toast({
-        variant: "destructive",
-        title: "E-mail kon niet worden verstuurd",
-        description: "Je kunt hieronder een eerder ontvangen of verstrekte resetcode invoeren.",
-      });
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  const handleVerifyOtp = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (otpCode.length !== 6) {
-      setErrors({ otp: "Voer de volledige 6-cijferige code in" });
-      return;
-    }
-    setResetStep("newPassword");
-    setErrors({});
-  };
-
-  const handleResetPassword = async (e: React.FormEvent) => {
-    e.preventDefault();
-    const newErrors: Record<string, string> = {};
-
-    try {
-      passwordSchema.parse(newPassword);
-    } catch (err) {
-      if (err instanceof z.ZodError) newErrors.newPassword = err.errors.map(e => e.message).join(", ");
-    }
-    if (newPassword !== confirmNewPassword) {
-      newErrors.confirmNewPassword = "Wachtwoorden komen niet overeen";
-    }
-    setErrors(newErrors);
-    if (Object.keys(newErrors).length > 0) return;
-
-    setLoading(true);
-    try {
-      const { data, error } = await supabase.functions.invoke("send-reset-otp", {
-        body: {
-          email: email.trim(),
-          action: "verify",
-          otp: otpCode,
-          newPassword: newPassword,
-        },
-      });
-
-      if (error) throw error;
-      if (data?.error) {
-        toast({
-          variant: "destructive",
-          title: "Fout",
-          description: data.error,
-        });
-        if (data.error.includes("verlopen") || data.error.includes("Ongeldige")) {
-          setResetStep("otp");
-          setOtpCode("");
-        }
-        return;
-      }
-
       setResetStep("success");
-      toast({
-        title: "Wachtwoord gewijzigd!",
-        description: "Je kunt nu inloggen met je nieuwe wachtwoord.",
-      });
-    } catch {
+    } catch (error) {
+      const message = error instanceof Error ? error.message : "Onbekende fout";
+      console.error("[Auth] Password recovery failed:", message);
       toast({
         variant: "destructive",
-        title: "Fout",
-        description: "Er is iets misgegaan. Probeer het later opnieuw.",
+        title: "Herstellink kon niet worden verstuurd",
+        description: "Probeer het over enkele minuten opnieuw.",
       });
     } finally {
       setLoading(false);
@@ -322,89 +250,14 @@ const Auth = () => {
           <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-green-100">
             <ShieldCheck className="h-6 w-6 text-green-600" />
           </div>
-          <p className="text-sm text-muted-foreground">Je wachtwoord is gewijzigd. Je kunt nu inloggen.</p>
+          <p className="text-sm text-muted-foreground">Open de link in je e-mail om een nieuw wachtwoord te kiezen.</p>
           <Button
-            onClick={() => { setIsForgotPassword(false); setResetStep("email"); setOtpCode(""); setNewPassword(""); setConfirmNewPassword(""); }}
+            onClick={() => { setIsForgotPassword(false); setResetStep("email"); }}
             className="w-full bg-sage-600 hover:bg-sage-700 text-white"
           >
-            Naar inloggen
+            Terug naar inloggen
           </Button>
         </div>
-      );
-    }
-
-    if (resetStep === "newPassword") {
-      return (
-        <form onSubmit={handleResetPassword} className="space-y-4">
-          <div className="space-y-2">
-            <Label htmlFor="newPassword" className="text-foreground">Nieuw wachtwoord</Label>
-            <div className="relative">
-              <Lock className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-              <Input id="newPassword" type="password" placeholder="••••••••" value={newPassword} onChange={(e) => setNewPassword(e.target.value)} className="pl-10 border-warm-200 focus:border-sage-400 focus:ring-sage-400" required />
-            </div>
-            <p className="text-xs text-muted-foreground">Min. 8 tekens, 1 hoofdletter, 1 cijfer, 1 speciaal teken</p>
-            {errors.newPassword && <p className="text-sm text-destructive">{errors.newPassword}</p>}
-          </div>
-          <div className="space-y-2">
-            <Label htmlFor="confirmNewPassword" className="text-foreground">Bevestig wachtwoord</Label>
-            <div className="relative">
-              <Lock className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-              <Input id="confirmNewPassword" type="password" placeholder="••••••••" value={confirmNewPassword} onChange={(e) => setConfirmNewPassword(e.target.value)} className="pl-10 border-warm-200 focus:border-sage-400 focus:ring-sage-400" required />
-            </div>
-            {errors.confirmNewPassword && <p className="text-sm text-destructive">{errors.confirmNewPassword}</p>}
-          </div>
-          <Button type="submit" className="w-full bg-sage-600 hover:bg-sage-700 text-white" disabled={loading}>
-            {loading ? "Even geduld..." : "Wachtwoord opslaan"}
-          </Button>
-          <div className="text-center">
-            <button type="button" onClick={() => { setResetStep("otp"); setErrors({}); }} className="text-sm text-sage-600 hover:text-sage-800 underline-offset-4 hover:underline transition-colors">
-              Terug
-            </button>
-          </div>
-        </form>
-      );
-    }
-
-    if (resetStep === "otp") {
-      return (
-        <form onSubmit={handleVerifyOtp} className="space-y-4">
-          <div className="space-y-3 text-center">
-            <p id="otp-desc" className="text-sm text-muted-foreground">
-              Voer de 6-cijferige code in die we naar <strong>{email}</strong> hebben gestuurd.
-            </p>
-            <div className="flex justify-center" role="group" aria-labelledby="otp-label" aria-describedby="otp-desc">
-              <span id="otp-label" className="sr-only">Verificatiecode (6 cijfers)</span>
-              <InputOTP maxLength={6} value={otpCode} onChange={setOtpCode} aria-label="Verificatiecode" aria-describedby={errors.otp ? "otp-error" : "otp-desc"} aria-invalid={!!errors.otp}>
-                <InputOTPGroup>
-                  <InputOTPSlot index={0} />
-                  <InputOTPSlot index={1} />
-                  <InputOTPSlot index={2} />
-                  <InputOTPSlot index={3} />
-                  <InputOTPSlot index={4} />
-                  <InputOTPSlot index={5} />
-                </InputOTPGroup>
-              </InputOTP>
-            </div>
-            {errors.otp && <p id="otp-error" role="alert" className="text-sm text-destructive">{errors.otp}</p>}
-          </div>
-          <Button type="submit" className="w-full bg-sage-600 hover:bg-sage-700 text-white" disabled={otpCode.length !== 6}>
-            Code verifiëren
-          </Button>
-          <div className="flex justify-between text-sm">
-            <button type="button" onClick={() => { setResetStep("email"); setOtpCode(""); setErrors({}); }} className="text-sage-600 hover:text-sage-800 underline-offset-4 hover:underline transition-colors">
-              Ander e-mailadres
-            </button>
-            <button type="button" onClick={async () => {
-              setLoading(true);
-              try {
-                await supabase.functions.invoke("send-reset-otp", { body: { email: email.trim(), action: "request" } });
-                toast({ title: "Nieuwe code verzonden", description: "Controleer je inbox." });
-              } catch { /* ignore */ } finally { setLoading(false); }
-            }} className="text-sage-600 hover:text-sage-800 underline-offset-4 hover:underline transition-colors" disabled={loading}>
-              Code opnieuw sturen
-            </button>
-          </div>
-        </form>
       );
     }
 
@@ -420,7 +273,7 @@ const Auth = () => {
           {errors.email && <p className="text-sm text-destructive">{errors.email}</p>}
         </div>
         <Button type="submit" className="w-full bg-sage-600 hover:bg-sage-700 text-white" disabled={loading}>
-          {loading ? "Even geduld..." : "Verificatiecode versturen"}
+          {loading ? "Even geduld..." : "Herstellink versturen"}
         </Button>
         <div className="text-center">
           <button type="button" onClick={() => { setIsForgotPassword(false); setResetStep("email"); setErrors({}); }} className="text-sm text-sage-600 hover:text-sage-800 underline-offset-4 hover:underline transition-colors">
@@ -490,12 +343,12 @@ const Auth = () => {
               </div>
               <CardTitle className="text-2xl font-light text-foreground">
                 {isForgotPassword
-                  ? resetStep === "success" ? "Gelukt!" : resetStep === "otp" ? "Code invoeren" : resetStep === "newPassword" ? "Nieuw wachtwoord" : "Wachtwoord vergeten"
+                  ? resetStep === "success" ? "Controleer je e-mail" : "Wachtwoord vergeten"
                   : isLogin ? "Welkom terug" : "Account aanmaken"}
               </CardTitle>
               <CardDescription className="text-muted-foreground">
                 {isForgotPassword
-                  ? resetStep === "otp" ? "We hebben een code naar je e-mail gestuurd" : resetStep === "newPassword" ? "Kies een sterk nieuw wachtwoord" : resetStep === "success" ? "" : "We sturen een verificatiecode naar je e-mail"
+                  ? resetStep === "success" ? "De herstellink is verzonden" : "We sturen een veilige herstellink naar je e-mail"
                   : isLogin ? "Log in om toegang te krijgen tot je training" : "Maak een account aan om je aan te melden"}
               </CardDescription>
             </CardHeader>
