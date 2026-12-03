@@ -304,10 +304,10 @@ export default function AdminCMS() {
                                 const scriptContent = activeLang === "nl" ? item.instructions_markdown : (translations[activeLang] || "");
                                 const availableLangs = SCRIPT_LANGUAGES.filter(l => l.code === "nl" || translations[l.code]);
                                 return (
-                                <div className="ml-6 mr-2 -mt-1 relative">
+                                <div className="sm:ml-6 sm:mr-2 -mt-1 relative">
                                   <div className="absolute left-0 top-0 bottom-4 w-px bg-primary/20" />
-                                  <div className="ml-5 rounded-b-xl border border-t-0 border-border bg-background p-5 shadow-sm">
-                                    <div className="flex items-center justify-between mb-4">
+                                  <div className="sm:ml-5 rounded-b-xl border border-t-0 border-border bg-background p-4 sm:p-5 shadow-sm">
+                                    <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
                                       <h4 className="text-xs font-semibold text-primary uppercase tracking-wider flex items-center gap-2">
                                         <FileText className="h-3.5 w-3.5" /> Script / Instructies
                                       </h4>
@@ -333,15 +333,17 @@ export default function AdminCMS() {
                                       </div>
                                     </div>
                                     {scriptContent ? (
-                                      <div className="prose prose-slate max-w-none
-                                        [&_h2]:text-lg [&_h2]:font-bold [&_h2]:text-foreground [&_h2]:mt-0 [&_h2]:mb-4 [&_h2]:pb-2 [&_h2]:border-b [&_h2]:border-primary/20
-                                        [&_h3]:text-base [&_h3]:font-semibold [&_h3]:text-primary [&_h3]:mt-8 [&_h3]:mb-3 [&_h3]:flex [&_h3]:items-center [&_h3]:gap-2
-                                        [&_p]:text-[15px] [&_p]:leading-[1.85] [&_p]:text-foreground/85 [&_p]:mb-3
-                                        [&_em]:text-primary [&_em]:not-italic [&_em]:bg-primary/8 [&_em]:px-2 [&_em]:py-0.5 [&_em]:rounded-md [&_em]:text-[15px] [&_em]:leading-[1.85] [&_em]:inline
+                                      <div className="prose max-w-[68ch] mx-auto text-[17px] leading-[1.9] text-foreground break-words
+                                        [&_h1]:text-2xl [&_h1]:text-foreground
+                                        [&_h2]:text-[22px] [&_h2]:leading-snug [&_h2]:font-bold [&_h2]:text-foreground [&_h2]:mt-8 [&_h2:first-child]:mt-0 [&_h2]:mb-5 [&_h2]:pb-3 [&_h2]:border-b [&_h2]:border-primary/20
+                                        [&_h3]:text-[19px] [&_h3]:leading-snug [&_h3]:font-semibold [&_h3]:text-primary [&_h3]:mt-8 [&_h3]:mb-4
+                                        [&_p]:text-[17px] [&_p]:leading-[1.9] [&_p]:text-foreground [&_p]:mb-5
+                                        [&_em]:text-primary [&_em]:not-italic [&_em]:bg-primary/8 [&_em]:rounded-md [&_em]:text-[17px] [&_em]:leading-[1.9] [&_em]:inline
                                         [&_strong]:text-foreground [&_strong]:font-semibold
-                                        [&_ul]:space-y-2.5 [&_ul]:my-4 [&_ul]:pl-1
-                                        [&_li]:text-[15px] [&_li]:leading-[1.85] [&_li]:text-foreground/85 [&_li]:pl-2 [&_li]:border-l-2 [&_li]:border-primary/20 [&_li]:ml-2
-                                        [&_hr]:my-6 [&_hr]:border-primary/10">
+                                        [&_ul]:space-y-3 [&_ul]:my-5 [&_ul]:pl-5 [&_ol]:space-y-3 [&_ol]:my-5 [&_ol]:pl-5
+                                        [&_li]:text-[17px] [&_li]:leading-[1.9] [&_li]:text-foreground [&_li]:pl-2 [&_li]:marker:text-primary
+                                        [&_blockquote]:text-foreground [&_blockquote]:border-primary/30
+                                        [&_hr]:my-8 [&_hr]:border-primary/10">
                                         <ReactMarkdown>{scriptContent}</ReactMarkdown>
                                       </div>
                                     ) : (
@@ -352,7 +354,7 @@ export default function AdminCMS() {
                                         <h4 className="text-xs font-semibold text-amber-600 uppercase tracking-wider mb-2 flex items-center gap-2">
                                           💡 Notities therapeut
                                         </h4>
-                                        <div className="text-sm leading-relaxed text-muted-foreground italic">{item.notes_for_therapist}</div>
+                                        <div className="max-w-[68ch] text-base leading-[1.8] text-foreground whitespace-pre-line">{item.notes_for_therapist}</div>
                                       </div>
                                     )}
                                   </div>
