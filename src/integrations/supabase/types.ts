@@ -24,6 +24,7 @@ export type Database = {
           title: string
           week_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description?: string | null
@@ -69,6 +70,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           author_name?: string
           category?: string
@@ -114,6 +116,7 @@ export type Database = {
           notes: string | null
           uploaded_at: string
         }
+        ComputedFields: never
         Insert: {
           client_id: string
           file_path: string
@@ -157,6 +160,7 @@ export type Database = {
           target_duration_minutes: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           client_id: string
           created_at?: string
@@ -204,6 +208,7 @@ export type Database = {
           updated_at: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -245,6 +250,7 @@ export type Database = {
           updated_at: string
           week_number: number
         }
+        ComputedFields: never
         Insert: {
           content?: Json | null
           course_type?: string
@@ -285,6 +291,7 @@ export type Database = {
           status: string
           subject: string
         }
+        ComputedFields: never
         Insert: {
           body_preview?: string | null
           client_id: string
@@ -338,6 +345,7 @@ export type Database = {
           user_id: string | null
           visible_sections: string[]
         }
+        ComputedFields: never
         Insert: {
           client_id?: string | null
           course_type?: string
@@ -350,7 +358,7 @@ export type Database = {
           intake_theme?: string | null
           location?: string | null
           registration_id?: string | null
-          sessions_remaining?: number | null
+          sessions_remaining?: never
           sessions_total?: number | null
           sessions_used?: number
           start_date: string
@@ -374,7 +382,7 @@ export type Database = {
           intake_theme?: string | null
           location?: string | null
           registration_id?: string | null
-          sessions_remaining?: number | null
+          sessions_remaining?: never
           sessions_total?: number | null
           sessions_used?: number
           start_date?: string
@@ -433,6 +441,7 @@ export type Database = {
           suitability_assessment: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           additional_notes?: string | null
           availability?: string | null
@@ -502,6 +511,7 @@ export type Database = {
           submission_date: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -543,6 +553,7 @@ export type Database = {
           title: string
           week_id: string
         }
+        ComputedFields: never
         Insert: {
           audio_url: string
           created_at?: string
@@ -591,6 +602,7 @@ export type Database = {
           type: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           available_for?: string
           created_at?: string
@@ -645,6 +657,7 @@ export type Database = {
           updated_at: string
           week_number: number
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           default_duration_minutes?: number
@@ -673,6 +686,7 @@ export type Database = {
           subscribed_at: string
           unsubscribed_at: string | null
         }
+        ComputedFields: never
         Insert: {
           email: string
           id?: string
@@ -701,6 +715,7 @@ export type Database = {
           training_id: string | null
           unit_price: number
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description: string
@@ -760,6 +775,7 @@ export type Database = {
           total: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           client_id?: string | null
           created_at?: string
@@ -805,6 +821,7 @@ export type Database = {
           user_id: string
           week_id: string
         }
+        ComputedFields: never
         Insert: {
           assignment_id?: string | null
           completed_at?: string | null
@@ -865,6 +882,7 @@ export type Database = {
           otp_code: string
           used: boolean
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -896,6 +914,7 @@ export type Database = {
           stripe_payment_id: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           amount?: number
           created_at?: string
@@ -951,6 +970,7 @@ export type Database = {
           training_time: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           admin_notes?: string | null
           created_at?: string
@@ -995,7 +1015,7 @@ export type Database = {
       }
       scs_submissions: {
         Row: {
-          answers: Json
+          answers: NonNullable<Json>
           common_humanity: number | null
           enrollment_id: string
           id: string
@@ -1009,8 +1029,9 @@ export type Database = {
           submitted_at: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
-          answers?: Json
+          answers?: NonNullable<Json>
           common_humanity?: number | null
           enrollment_id: string
           id?: string
@@ -1025,7 +1046,7 @@ export type Database = {
           updated_at?: string
         }
         Update: {
-          answers?: Json
+          answers?: NonNullable<Json>
           common_humanity?: number | null
           enrollment_id?: string
           id?: string
@@ -1061,6 +1082,7 @@ export type Database = {
           updated_at: string
           week_number: number
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           enrollment_id: string
@@ -1109,6 +1131,7 @@ export type Database = {
           transcript: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           achtergrond?: string | null
           belangrijkste_themas?: string | null
@@ -1158,6 +1181,7 @@ export type Database = {
           note_type: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           content?: string
           created_at?: string
@@ -1201,6 +1225,7 @@ export type Database = {
           unit_number: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           content_type?: string
           created_at?: string
@@ -1259,6 +1284,7 @@ export type Database = {
           type: string
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           day_label?: string | null
@@ -1317,6 +1343,7 @@ export type Database = {
           welcome_message: string
           welcome_title: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -1350,6 +1377,7 @@ export type Database = {
           type: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description?: string | null
@@ -1382,6 +1410,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]
@@ -1408,6 +1437,7 @@ export type Database = {
           total_spent: number | null
           trainings: string[] | null
         }
+        ComputedFields: never
         Relationships: []
       }
       training_dates_with_counts: {
@@ -1438,6 +1468,7 @@ export type Database = {
           type: string | null
           updated_at: string | null
         }
+        ComputedFields: never
         Relationships: []
       }
     }
