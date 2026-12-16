@@ -227,7 +227,7 @@ export default function AdminCMS() {
                       <Card className={cn("transition-all hover:bg-muted/50", isOpen && "ring-1 ring-primary/20 bg-primary/5")}>
                         <CardContent className="p-3 flex items-center gap-3">
                           <ChevronRight className={cn("h-4 w-4 text-muted-foreground transition-transform shrink-0", isOpen && "rotate-90")} />
-                          <span className="text-sm font-medium">Week {session.week_number}</span>
+                          <span className="text-sm font-medium">{session.week_number === 0 ? "Introductiesessie" : `Week ${session.week_number}`}</span>
                           <span className="text-xs text-muted-foreground truncate flex-1 text-left">{session.title}</span>
                           <span className="text-xs text-muted-foreground flex items-center gap-1 shrink-0"><Clock className="h-3 w-3" /> {dur} min</span>
                           <Badge variant="secondary" className="text-xs">{allItems.length}</Badge>
@@ -268,6 +268,8 @@ export default function AdminCMS() {
                                               variant={expandedItems.has(item.id) ? "secondary" : "ghost"}
                                               size="sm"
                                               className="h-7 px-2 gap-1.5 text-xs"
+                                              aria-label={`Script: ${item.title}`}
+                                              aria-expanded={expandedItems.has(item.id)}
                                               onClick={e => { e.stopPropagation(); toggleItemExpand(item.id); }}
                                             >
                                               <FileText className="h-3.5 w-3.5" />
@@ -396,7 +398,7 @@ export default function AdminCMS() {
                           );
                         })}
                         <Button variant="ghost" size="sm" className="w-full text-muted-foreground hover:text-foreground gap-2 mt-1" onClick={() => openCreate(session.id)}>
-                          <Plus className="h-3.5 w-3.5" /> Item toevoegen aan Week {session.week_number}
+                          <Plus className="h-3.5 w-3.5" /> Item toevoegen aan {session.week_number === 0 ? "introductiesessie" : `Week ${session.week_number}`}
                         </Button>
                       </div>
                     </CollapsibleContent>
@@ -426,7 +428,7 @@ export default function AdminCMS() {
                         <CardContent className="p-3 flex items-center gap-3">
                           <ChevronRight className={cn("h-4 w-4 text-muted-foreground transition-transform shrink-0", isOpen && "rotate-90")} />
                           <User className="h-4 w-4 text-blue-600 shrink-0" />
-                          <span className="text-sm font-medium">Week {session.week_number}</span>
+                          <span className="text-sm font-medium">{session.week_number === 0 ? "Introductiesessie" : `Week ${session.week_number}`}</span>
                           <span className="text-xs text-muted-foreground truncate flex-1 text-left">{session.title}</span>
                           <span className="text-xs text-muted-foreground flex items-center gap-1 shrink-0"><Clock className="h-3 w-3" /> {dur} min</span>
                           <Badge className="text-xs bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-300">{sItems.length}</Badge>
@@ -476,7 +478,7 @@ export default function AdminCMS() {
                         <BookOpen className={cn("h-5 w-5 shrink-0", hasWorkbook ? "text-primary" : "text-muted-foreground/40")} />
                         <div className="flex-1 min-w-0">
                           <div className="flex items-center gap-2">
-                            <span className="text-sm font-medium">Week {wn}</span>
+                            <span className="text-sm font-medium">{wn === 0 ? "Introductiesessie" : `Week ${wn}`}</span>
                             <span className="text-xs text-muted-foreground">{session.title}</span>
                           </div>
                           {hasWorkbook ? (

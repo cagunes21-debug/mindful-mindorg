@@ -3,3 +3,8 @@
 - [x] Restrict the two selected private-content read policies to administrators and entitled participants.
 - [x] Validate denied access and retained administrator access; update only the selected findings.
 - [x] Tighten the six selected open access rules (assignments, intake, questionnaire, leads, registrations, newsletter) and verify forms still work.
+
+# Content library introduction
+
+- [x] Add an introduction session with the supplied 15-minute Dutch script, distinguishing spoken words from trainer actions.
+- [x] Verify the saved script opens in its dropdown in the signed-in content library.
