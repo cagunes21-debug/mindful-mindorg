@@ -334,6 +334,12 @@ export default function AdminCMS() {
                                         </Button>
                                       </div>
                                     </div>
+                                    {session.week_number === 0 && (
+                                      <div className="max-w-[68ch] mx-auto mb-6 flex flex-wrap gap-2 text-sm" aria-label="Kleurlegenda voor het script">
+                                        <span className="rounded-lg border border-sage-300 bg-sage-50 px-3 py-2 text-sage-900"><strong>Groen · Zeg:</strong> spreek deze tekst uit</span>
+                                        <span className="rounded-lg border border-terracotta-300 bg-terracotta-50 px-3 py-2 text-terracotta-900"><strong>Terracotta · Niet voorlezen:</strong> aanwijzing of pauze</span>
+                                      </div>
+                                    )}
                                     {scriptContent ? (
                                       <div className="prose max-w-[68ch] mx-auto text-[17px] leading-[1.9] text-foreground break-words
                                         [&_h1]:text-2xl [&_h1]:text-foreground
@@ -346,7 +352,18 @@ export default function AdminCMS() {
                                         [&_li]:text-[17px] [&_li]:leading-[1.9] [&_li]:text-foreground [&_li]:pl-2 [&_li]:marker:text-primary
                                         [&_blockquote]:text-foreground [&_blockquote]:border-primary/30
                                         [&_hr]:my-8 [&_hr]:border-primary/10">
-                                        <ReactMarkdown>{scriptContent}</ReactMarkdown>
+                                        <ReactMarkdown components={session.week_number === 0 ? {
+                                          blockquote: ({ children }) => (
+                                            <blockquote className="!border-l-4 !border-sage-500 rounded-r-xl bg-sage-50 px-5 py-4 !not-italic [&_p]:!text-sage-900 [&_strong]:!text-sage-900 [&_li]:!text-sage-900 [&_p:last-child]:!mb-0">
+                                              {children}
+                                            </blockquote>
+                                          ),
+                                          p: ({ node, children }) => {
+                                            const source = scriptContent.slice(node?.position?.start.offset ?? 0, node?.position?.end.offset ?? 0);
+                                            const isTrainerCue = /^\*\*\[|^\*\*Niet voorlezen:/.test(source);
+                                            return <p className={isTrainerCue ? "rounded-lg border-l-4 border-terracotta-500 bg-terracotta-50 px-4 py-3 !text-terracotta-900 [&_strong]:!text-terracotta-900" : undefined}>{children}</p>;
+                                          },
+                                        } : undefined}>{scriptContent}</ReactMarkdown>
                                       </div>
                                     ) : (
                                       <p className="text-sm text-muted-foreground italic">Nog geen vertaling beschikbaar voor deze taal.</p>

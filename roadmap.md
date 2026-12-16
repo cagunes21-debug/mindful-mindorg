@@ -10,3 +10,5 @@
 - [x] Verify the saved script opens in its dropdown in the signed-in content library.
 - [x] Add the three core elements below the introduction exercise, followed by the eight session titles with spoken text.
 - [x] Verify both new introduction scripts in the signed-in content library.
+- [x] Color-code introduction spoken text and trainer cues without changing the script content.
+- [x] Check colored script blocks and labels in the signed-in library.
