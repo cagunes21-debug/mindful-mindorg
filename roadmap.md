@@ -8,3 +8,5 @@
 
 - [x] Add an introduction session with the supplied 15-minute Dutch script, distinguishing spoken words from trainer actions.
 - [x] Verify the saved script opens in its dropdown in the signed-in content library.
+- [x] Add the three core elements below the introduction exercise, followed by the eight session titles with spoken text.
+- [x] Verify both new introduction scripts in the signed-in content library.
