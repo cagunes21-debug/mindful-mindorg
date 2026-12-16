@@ -1,4 +1,4 @@
-import { useState, useEffect, useMemo } from "react";
+import { Children, useState, useEffect, useMemo, type ReactNode } from "react";
 import ReactMarkdown from "react-markdown";
 import { useNavigate } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
@@ -59,6 +59,15 @@ const SCRIPT_LANGUAGES = [
   { code: "es", label: "🇪🇸 ES", flag: "🇪🇸" },
   { code: "tr", label: "🇹🇷 TR", flag: "🇹🇷" },
 ];
+
+function highlightCoreKeywords(children: ReactNode) {
+  return Children.map(children, child => typeof child === "string"
+    ? child.split(/(mindfulness|gedeelde menselijkheid|vriendelijkheid(?: voor jezelf)?)/gi).map((part, index) =>
+        /^(mindfulness|gedeelde menselijkheid|vriendelijkheid(?: voor jezelf)?)$/i.test(part)
+          ? <span key={index} className="text-terracotta-800 bg-terracotta-50 rounded px-1 font-bold not-italic">{part}</span>
+          : part)
+    : child);
+}
 
 export default function AdminCMS() {
   const navigate = useNavigate();
@@ -353,6 +362,7 @@ export default function AdminCMS() {
                                         [&_blockquote]:text-foreground [&_blockquote]:border-primary/30
                                         [&_hr]:my-8 [&_hr]:border-primary/10">
                                         <ReactMarkdown components={session.week_number === 0 ? {
+                                          h2: ({ children }) => <h2>{highlightCoreKeywords(children)}</h2>,
                                           blockquote: ({ children }) => (
                                             <blockquote className="!border-l-4 !border-sage-500 rounded-r-xl bg-sage-50 px-5 py-4 !not-italic [&_p]:!text-sage-900 [&_strong]:!text-sage-900 [&_li]:!text-sage-900 [&_p:last-child]:!mb-0">
                                               {children}
@@ -361,7 +371,7 @@ export default function AdminCMS() {
                                           p: ({ node, children }) => {
                                             const source = scriptContent.slice(node?.position?.start.offset ?? 0, node?.position?.end.offset ?? 0);
                                             const isTrainerCue = /^\*\*\[|^\*\*Niet voorlezen:/.test(source);
-                                            return <p className={isTrainerCue ? "rounded-lg border-l-4 border-terracotta-500 bg-terracotta-50 px-4 py-3 !text-terracotta-900 [&_strong]:!text-terracotta-900" : undefined}>{children}</p>;
+                                            return <p className={isTrainerCue ? "rounded-lg border-l-4 border-terracotta-500 bg-terracotta-50 px-4 py-3 !text-terracotta-900 [&_strong]:!text-terracotta-900" : undefined}>{isTrainerCue ? children : highlightCoreKeywords(children)}</p>;
                                           },
                                         } : undefined}>{scriptContent}</ReactMarkdown>
                                       </div>

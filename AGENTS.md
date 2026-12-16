@@ -4,3 +4,4 @@
 - Course material rows are readable only through an enrollment in the matching course, with an administrator exception. Why: signing up alone must not unlock paid content.
 - Store the content library introduction as session zero and label it separately from numbered weeks; keep its scripts in the existing item records. Why: the introduction must precede the eight-week curriculum without renumbering it.
 - Color introduction scripts at render time using spoken blockquotes and explicit trainer-cue paragraphs, preserving stored Markdown. Why: visual guidance must not rewrite training content or classify unrelated scripts.
+- Highlight core-element keywords within introduction headings and paragraph text at render time. Why: the accents must preserve Markdown and the spoken-text versus trainer-cue colors.

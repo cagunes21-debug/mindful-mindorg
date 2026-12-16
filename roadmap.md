@@ -12,3 +12,5 @@
 - [x] Verify both new introduction scripts in the signed-in content library.
 - [x] Color-code introduction spoken text and trainer cues without changing the script content.
 - [x] Check colored script blocks and labels in the signed-in library.
+- [x] Set the core elements to mindfulness, common humanity, self-kindness; add contrasting keyword accents and check compilation and saved order.
+- [ ] Visually verify keyword accents in the library: current requester session has no administrator access.
