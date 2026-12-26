@@ -55,6 +55,7 @@ interface MscItem { id: string; session_id: string; title: string; type: string;
 
 const SCRIPT_LANGUAGES = [
   { code: "en", label: "🇬🇧 EN", flag: "🇬🇧" },
+  { code: "nl_literal", label: "🇳🇱 Letterlijke vertaling", flag: "🇳🇱" },
   { code: "nl", label: "🇳🇱 NL", flag: "🇳🇱" },
   { code: "cagla", label: "🌿 ÇAĞLA", flag: "🌿" },
   { code: "es", label: "🇪🇸 ES", flag: "🇪🇸" },
@@ -64,7 +65,8 @@ const SCRIPT_LANGUAGES = [
 function getScriptLanguageLabel(lang: { code: string; label: string }, weekNumber: number) {
   if (weekNumber !== 3) return lang.label;
   if (lang.code === "en") return "🇬🇧 English · Original";
-  if (lang.code === "nl") return "🇳🇱 Nederlands · Vertaling";
+  if (lang.code === "nl_literal") return "🇳🇱 Letterlijke vertaling · Van English";
+  if (lang.code === "nl") return "🇳🇱 Docentscript · Nederlands";
   if (lang.code === "cagla") return "🌿 Çağla · Eigen script";
   return lang.label;
 }
@@ -72,7 +74,8 @@ function getScriptLanguageLabel(lang: { code: string; label: string }, weekNumbe
 function getScriptTabLabel(lang: { code: string; label: string }, weekNumber: number) {
   if (weekNumber !== 3) return lang.label;
   if (lang.code === "en") return "🇬🇧 English";
-  if (lang.code === "nl") return "🇳🇱 Nederlands";
+  if (lang.code === "nl_literal") return "🇳🇱 Letterlijke vertaling";
+  if (lang.code === "nl") return "🇳🇱 Docentscript";
   if (lang.code === "cagla") return "🌿 Çağla";
   return lang.label;
 }
@@ -283,7 +286,7 @@ export default function AdminCMS() {
                                       const trans = (item.instructions_translations as Record<string, any>) || {};
                                        const rawSlides = trans._slides;
                                        const slidesArray: { folder: string; count: number; title?: string }[] = Array.isArray(rawSlides) ? rawSlides : rawSlides ? [rawSlides] : [];
-                                       const scriptLanguages = session.week_number === 3 ? SCRIPT_LANGUAGES.filter(l => ["en", "nl", "cagla"].includes(l.code)) : SCRIPT_LANGUAGES;
+                                       const scriptLanguages = SCRIPT_LANGUAGES.filter(l => session.week_number === 3 ? ["en", "nl_literal", "nl", "cagla"].includes(l.code) : l.code !== "nl_literal");
                                        const langFlags = scriptLanguages.filter(l => l.code === "nl" || trans[l.code]).map(l => l.flag);
                                        const hasScript = !!item.instructions_markdown;
                                        const hasSlides = slidesArray.length > 0;
@@ -331,7 +334,7 @@ export default function AdminCMS() {
                                 const activeLang = scriptLang[item.id] || (session.week_number === 3 && translations.en ? "en" : "nl");
                                 const hasTranslations = Object.keys(translations).length > 0;
                                 const scriptContent = activeLang === "nl" ? item.instructions_markdown : (translations[activeLang] || "");
-                                const availableLangs = SCRIPT_LANGUAGES.filter(l => (session.week_number !== 3 || ["en", "nl", "cagla"].includes(l.code)) && (l.code === "nl" || translations[l.code]));
+                                const availableLangs = SCRIPT_LANGUAGES.filter(l => (session.week_number === 3 ? ["en", "nl_literal", "nl", "cagla"].includes(l.code) : l.code !== "nl_literal") && (l.code === "nl" || translations[l.code]));
                                 return (
                                 <div className="sm:ml-6 sm:mr-2 -mt-1 relative">
                                   <div className="absolute left-0 top-0 bottom-4 w-px bg-primary/20" />
@@ -340,10 +343,10 @@ export default function AdminCMS() {
                                       <h4 className="text-xs font-semibold text-primary uppercase tracking-wider flex items-center gap-2">
                                         <FileText className="h-3.5 w-3.5" /> Script / Instructies
                                       </h4>
-                                      <div className="flex flex-wrap items-center gap-2">
+                                      <div className="flex w-full flex-wrap items-center gap-2 sm:w-auto">
                                         {hasTranslations && session.week_number === 3 ? (
                                           <Tabs value={activeLang} onValueChange={v => setScriptLang(prev => ({ ...prev, [item.id]: v }))} className="w-full sm:w-auto">
-                                            <TabsList className="grid h-9 w-full grid-cols-3 sm:w-[330px]" aria-label={`Scriptversies: ${item.title}`}>
+                                            <TabsList className="grid h-auto w-full grid-cols-2 gap-1 sm:grid-cols-4" aria-label={`Scriptversies: ${item.title}`}>
                                               {availableLangs.map(lang => (
                                                 <TabsTrigger key={lang.code} value={lang.code} className="px-2 text-sm">
                                                   {getScriptTabLabel(lang, session.week_number)}
@@ -627,17 +630,17 @@ export default function AdminCMS() {
               <Label>Instructies (markdown)</Label>
               <div className="flex items-center gap-3 mt-1 mb-2">
                 <Select value={editLang} onValueChange={setEditLang}>
-                  <SelectTrigger className="w-[140px] h-8 text-xs">
+                  <SelectTrigger className="w-[240px] h-8 text-xs">
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
-                    {SCRIPT_LANGUAGES.map(lang => (
-                      <SelectItem key={lang.code} value={lang.code}>{lang.label}</SelectItem>
+                    {SCRIPT_LANGUAGES.filter(lang => lang.code !== "nl_literal" || sessions.find(s => s.id === selectedSessionId)?.week_number === 3).map(lang => (
+                      <SelectItem key={lang.code} value={lang.code}>{getScriptLanguageLabel(lang, sessions.find(s => s.id === selectedSessionId)?.week_number ?? -1)}</SelectItem>
                     ))}
                   </SelectContent>
                 </Select>
                 <span className="text-[10px] text-muted-foreground">
-                  {editLang === "nl" ? "Basistaal (NL)" : "Vertaling / versie"}
+                  {editLang === "nl" ? (sessions.find(s => s.id === selectedSessionId)?.week_number === 3 ? "Docentscript (NL)" : "Basistaal (NL)") : "Vertaling / versie"}
                 </span>
               </div>
               <Textarea

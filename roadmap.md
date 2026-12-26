@@ -23,4 +23,10 @@
 - [x] Show the three Session 3 versions as tabs while retaining the existing language selector for other library items.
 - [x] Restore the uploaded existing Çağla scripts and enable the Çağla tab for both Session 3 1-on-1 variants.
 - [ ] Verify the three-version selector in an administrator browser session (the available requester account has no administrator rights).
-- [ ] Add separate original/translated versions for the two 1-on-1 variants if those source texts are supplied.
+- [x] Add a separate literal Dutch translation of the current English script for both 1-on-1 variants.
+
+# Week 3 literal translation
+
+- [x] Add a direct Dutch translation of each current English script as a separate version, preserving existing texts.
+- [x] Rename the current Dutch version to Docentscript and display four tabs in the existing Week 3 exercises.
+- [x] Verify all 16 saved translations and unchanged original scripts; test independent tab switching and desktop/mobile display using browser-local fixtures. Real administrator-session verification remains blocked by the requester account's permissions.
