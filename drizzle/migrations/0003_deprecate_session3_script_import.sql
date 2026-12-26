@@ -1,0 +1,1 @@
+COMMENT ON TABLE public.session3_script_import IS 'DEPRECATED: temporary Session 3 script import; no application access';

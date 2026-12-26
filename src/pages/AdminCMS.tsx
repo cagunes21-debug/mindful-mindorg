@@ -335,7 +335,7 @@ export default function AdminCMS() {
                                       <div className="flex items-center gap-2">
                                         {hasTranslations && (
                                           <Select value={activeLang} onValueChange={v => setScriptLang(prev => ({ ...prev, [item.id]: v }))}>
-                                            <SelectTrigger className="h-7 w-[190px] text-xs">
+                                            <SelectTrigger className="h-7 w-[190px] text-xs" aria-label={`Scriptversie: ${item.title}`}>
                                               <SelectValue />
                                             </SelectTrigger>
                                             <SelectContent>
