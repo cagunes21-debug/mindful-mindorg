@@ -69,6 +69,14 @@ function getScriptLanguageLabel(lang: { code: string; label: string }, weekNumbe
   return lang.label;
 }
 
+function getScriptTabLabel(lang: { code: string; label: string }, weekNumber: number) {
+  if (weekNumber !== 3) return lang.label;
+  if (lang.code === "en") return "🇬🇧 English";
+  if (lang.code === "nl") return "🇳🇱 Nederlands";
+  if (lang.code === "cagla") return "🌿 Çağla";
+  return lang.label;
+}
+
 function highlightCoreKeywords(children: ReactNode) {
   return Children.map(children, child => typeof child === "string"
     ? child.split(/(mindfulness|gedeelde menselijkheid|vriendelijkheid(?: voor jezelf)?)/gi).map((part, index) =>
@@ -332,8 +340,18 @@ export default function AdminCMS() {
                                       <h4 className="text-xs font-semibold text-primary uppercase tracking-wider flex items-center gap-2">
                                         <FileText className="h-3.5 w-3.5" /> Script / Instructies
                                       </h4>
-                                      <div className="flex items-center gap-2">
-                                        {hasTranslations && (
+                                      <div className="flex flex-wrap items-center gap-2">
+                                        {hasTranslations && session.week_number === 3 ? (
+                                          <Tabs value={activeLang} onValueChange={v => setScriptLang(prev => ({ ...prev, [item.id]: v }))} className="w-full sm:w-auto">
+                                            <TabsList className="grid h-9 w-full grid-cols-3 sm:w-[330px]" aria-label={`Scriptversies: ${item.title}`}>
+                                              {availableLangs.map(lang => (
+                                                <TabsTrigger key={lang.code} value={lang.code} className="px-2 text-[11px] sm:text-xs">
+                                                  {getScriptTabLabel(lang, session.week_number)}
+                                                </TabsTrigger>
+                                              ))}
+                                            </TabsList>
+                                          </Tabs>
+                                        ) : hasTranslations ? (
                                           <Select value={activeLang} onValueChange={v => setScriptLang(prev => ({ ...prev, [item.id]: v }))}>
                                             <SelectTrigger className="h-7 w-[190px] text-xs" aria-label={`Scriptversie: ${item.title}`}>
                                               <SelectValue />
@@ -344,7 +362,7 @@ export default function AdminCMS() {
                                               ))}
                                             </SelectContent>
                                           </Select>
-                                        )}
+                                        ) : null}
                                         <Button variant="ghost" size="sm" className="h-7 px-2 gap-1 text-xs text-muted-foreground" onClick={() => exportScriptPdf(item.title, scriptContent, activeLang)} title="Download als PDF">
                                           <Download className="h-3.5 w-3.5" /> PDF
                                         </Button>
