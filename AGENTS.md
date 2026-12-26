@@ -6,4 +6,4 @@
 - Color introduction scripts at render time using spoken blockquotes and explicit trainer-cue paragraphs, preserving stored Markdown. Why: visual guidance must not rewrite training content or classify unrelated scripts.
 - Highlight core-element keywords within introduction headings and paragraph text at render time. Why: the accents must preserve Markdown and the spoken-text versus trainer-cue colors.
 
-- Session 3 stores the Dutch translation in `instructions_markdown`, the original English in `instructions_translations.en`, and the trainer version in `instructions_translations.cagla`; when no separate trainer script was supplied, `cagla` mirrors the Dutch translation. Why: keep the three requested versions distinct while preserving the other stored translations.
+- Session 3 stores the Dutch translation in `instructions_markdown`, the original English in `instructions_translations.en`, and the pre-existing trainer script in `instructions_translations.cagla`; when no separate trainer script was supplied, `cagla` mirrors the Dutch translation. Why: keep the three requested versions distinct while preserving the other stored translations.
