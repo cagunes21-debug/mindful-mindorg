@@ -1115,6 +1115,28 @@ export type Database = {
           },
         ]
       }
+      session3_script_import: {
+        Row: {
+          dutch_script: string
+          english_script: string
+          has_personal_script: boolean
+          item_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          dutch_script: string
+          english_script: string
+          has_personal_script?: boolean
+          item_id: string
+        }
+        Update: {
+          dutch_script?: string
+          english_script?: string
+          has_personal_script?: boolean
+          item_id?: string
+        }
+        Relationships: []
+      }
       therapy_sessions: {
         Row: {
           achtergrond: string | null

@@ -14,3 +14,10 @@
 - [x] Check colored script blocks and labels in the signed-in library.
 - [x] Set the core elements to mindfulness, common humanity, self-kindness; add contrasting keyword accents and check compilation and saved order.
 - [ ] Visually verify keyword accents in the library: current requester session has no administrator access.
+
+# Session 3 script versions
+
+- [x] Import the supplied English originals and Dutch translations for the mapped Session 3 items.
+- [x] Preserve personal scripts as “Çağla” versions and reuse the Dutch translation where no separate personal script was supplied.
+- [ ] Verify the three-version selector in an administrator browser session.
+- [ ] Add separate original/translated versions for the two 1-on-1 variants if those source texts are supplied.

@@ -56,9 +56,18 @@ interface MscItem { id: string; session_id: string; title: string; type: string;
 const SCRIPT_LANGUAGES = [
   { code: "en", label: "🇬🇧 EN", flag: "🇬🇧" },
   { code: "nl", label: "🇳🇱 NL", flag: "🇳🇱" },
+  { code: "cagla", label: "🌿 ÇAĞLA", flag: "🌿" },
   { code: "es", label: "🇪🇸 ES", flag: "🇪🇸" },
   { code: "tr", label: "🇹🇷 TR", flag: "🇹🇷" },
 ];
+
+function getScriptLanguageLabel(lang: { code: string; label: string }, weekNumber: number) {
+  if (weekNumber !== 3) return lang.label;
+  if (lang.code === "en") return "🇬🇧 English · Original";
+  if (lang.code === "nl") return "🇳🇱 Nederlands · Vertaling";
+  if (lang.code === "cagla") return "🌿 Çağla · Eigen script";
+  return lang.label;
+}
 
 function highlightCoreKeywords(children: ReactNode) {
   return Children.map(children, child => typeof child === "string"
@@ -88,7 +97,7 @@ export default function AdminCMS() {
   const [expandedItems, setExpandedItems] = useState<Set<string>>(new Set());
   const toggleItemExpand = (id: string) => setExpandedItems(prev => { const n = new Set(prev); n.has(id) ? n.delete(id) : n.add(id); return n; });
   const [scriptLang, setScriptLang] = useState<Record<string, string>>({});
-  const [editLang, setEditLang] = useState("en");
+  const [editLang, setEditLang] = useState("nl");
 
   useEffect(() => {
     supabase.auth.getSession().then(({ data: { session } }) => { if (session) loadData(); else setLoading(false); });
@@ -111,8 +120,8 @@ export default function AdminCMS() {
   const toggleSession = (id: string) => setOpenSessions(prev => { const n = new Set(prev); if (n.has(id)) n.delete(id); else n.add(id); return n; });
   const getSessionItems = (sid: string) => items.filter(i => i.session_id === sid).sort((a, b) => a.sort_order - b.sort_order);
 
-  const openCreate = (sessionId: string) => { setEditingItem(null); setSelectedSessionId(sessionId); setForm({ title: "", type: "exercise", duration_minutes: 5, instructions_markdown: "", notes_for_therapist: "", is_optional: false, is_system: true, available_for: "both", instructions_translations: {} }); setEditLang("en"); setDialogOpen(true); };
-  const openEdit = (item: MscItem) => { setEditingItem(item); setSelectedSessionId(item.session_id); setForm({ title: item.title, type: item.type, duration_minutes: item.duration_minutes, instructions_markdown: item.instructions_markdown || "", notes_for_therapist: item.notes_for_therapist || "", is_optional: item.is_optional, is_system: item.is_system, available_for: item.available_for || "both", instructions_translations: (item.instructions_translations as Record<string, string>) || {} }); setEditLang("en"); setDialogOpen(true); };
+  const openCreate = (sessionId: string) => { setEditingItem(null); setSelectedSessionId(sessionId); setForm({ title: "", type: "exercise", duration_minutes: 5, instructions_markdown: "", notes_for_therapist: "", is_optional: false, is_system: true, available_for: "both", instructions_translations: {} }); setEditLang("nl"); setDialogOpen(true); };
+  const openEdit = (item: MscItem) => { setEditingItem(item); setSelectedSessionId(item.session_id); setForm({ title: item.title, type: item.type, duration_minutes: item.duration_minutes, instructions_markdown: item.instructions_markdown || "", notes_for_therapist: item.notes_for_therapist || "", is_optional: item.is_optional, is_system: item.is_system, available_for: item.available_for || "both", instructions_translations: (item.instructions_translations as Record<string, string>) || {} }); setEditLang("nl"); setDialogOpen(true); };
 
   const saveItem = async () => {
     if (!form.title.trim() || !selectedSessionId) return;
@@ -266,7 +275,8 @@ export default function AdminCMS() {
                                       const trans = (item.instructions_translations as Record<string, any>) || {};
                                        const rawSlides = trans._slides;
                                        const slidesArray: { folder: string; count: number; title?: string }[] = Array.isArray(rawSlides) ? rawSlides : rawSlides ? [rawSlides] : [];
-                                       const langFlags = SCRIPT_LANGUAGES.filter(l => l.code === "en" || trans[l.code]).map(l => l.flag);
+                                       const scriptLanguages = session.week_number === 3 ? SCRIPT_LANGUAGES.filter(l => ["en", "nl", "cagla"].includes(l.code)) : SCRIPT_LANGUAGES;
+                                       const langFlags = scriptLanguages.filter(l => l.code === "nl" || trans[l.code]).map(l => l.flag);
                                        const hasScript = !!item.instructions_markdown;
                                        const hasSlides = slidesArray.length > 0;
                                       if (!hasScript && !hasSlides) return null;
@@ -310,10 +320,10 @@ export default function AdminCMS() {
                               {expandedItems.has(item.id) && item.instructions_markdown && (() => {
                                 const rawTranslations = (item.instructions_translations as Record<string, any>) || {};
                                 const translations = Object.fromEntries(Object.entries(rawTranslations).filter(([k]) => !k.startsWith("_"))) as Record<string, string>;
-                                const activeLang = scriptLang[item.id] || "nl";
+                                const activeLang = scriptLang[item.id] || (session.week_number === 3 && translations.cagla ? "cagla" : "nl");
                                 const hasTranslations = Object.keys(translations).length > 0;
                                 const scriptContent = activeLang === "nl" ? item.instructions_markdown : (translations[activeLang] || "");
-                                const availableLangs = SCRIPT_LANGUAGES.filter(l => l.code === "nl" || translations[l.code]);
+                                const availableLangs = SCRIPT_LANGUAGES.filter(l => (session.week_number !== 3 || ["en", "nl", "cagla"].includes(l.code)) && (l.code === "nl" || translations[l.code]));
                                 return (
                                 <div className="sm:ml-6 sm:mr-2 -mt-1 relative">
                                   <div className="absolute left-0 top-0 bottom-4 w-px bg-primary/20" />
@@ -325,12 +335,12 @@ export default function AdminCMS() {
                                       <div className="flex items-center gap-2">
                                         {hasTranslations && (
                                           <Select value={activeLang} onValueChange={v => setScriptLang(prev => ({ ...prev, [item.id]: v }))}>
-                                            <SelectTrigger className="h-7 w-[120px] text-xs">
+                                            <SelectTrigger className="h-7 w-[190px] text-xs">
                                               <SelectValue />
                                             </SelectTrigger>
                                             <SelectContent>
                                               {availableLangs.map(lang => (
-                                                <SelectItem key={lang.code} value={lang.code}>{lang.label}</SelectItem>
+                                                <SelectItem key={lang.code} value={lang.code}>{getScriptLanguageLabel(lang, session.week_number)}</SelectItem>
                                               ))}
                                             </SelectContent>
                                           </Select>
@@ -594,20 +604,20 @@ export default function AdminCMS() {
                   </SelectContent>
                 </Select>
                 <span className="text-[10px] text-muted-foreground">
-                  {editLang === "en" ? "Basistaal" : "Vertaling"}
+                  {editLang === "nl" ? "Basistaal (NL)" : "Vertaling / versie"}
                 </span>
               </div>
               <Textarea
                 rows={6}
-                value={editLang === "en" ? form.instructions_markdown : (form.instructions_translations[editLang] || "")}
+                value={editLang === "nl" ? form.instructions_markdown : (form.instructions_translations[editLang] || "")}
                 onChange={e => {
-                  if (editLang === "en") {
+                  if (editLang === "nl") {
                     setForm(f => ({ ...f, instructions_markdown: e.target.value }));
                   } else {
                     setForm(f => ({ ...f, instructions_translations: { ...f.instructions_translations, [editLang]: e.target.value } }));
                   }
                 }}
-                placeholder={editLang === "en" ? "English instructions (base language)..." : `Vertaling ${SCRIPT_LANGUAGES.find(l => l.code === editLang)?.label || editLang}...`}
+                placeholder={editLang === "nl" ? "Nederlandse instructies (basistaal)..." : `Vertaling of versie ${SCRIPT_LANGUAGES.find(l => l.code === editLang)?.label || editLang}...`}
               />
             </div>
             <div><Label>Notities voor therapeut</Label><Textarea rows={2} value={form.notes_for_therapist} onChange={e => setForm(f => ({ ...f, notes_for_therapist: e.target.value }))} placeholder="Interne notities..." /></div>
