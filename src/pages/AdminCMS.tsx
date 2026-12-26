@@ -63,6 +63,7 @@ const SCRIPT_LANGUAGES = [
 ];
 
 function getScriptLanguageLabel(lang: { code: string; label: string }, weekNumber: number) {
+  if (weekNumber === 2 && lang.code === "nl") return "🌿 Çağla script";
   if (weekNumber !== 3) return lang.label;
   if (lang.code === "en") return "🇬🇧 English · Original";
   if (lang.code === "nl_literal") return "🇳🇱 Letterlijke vertaling · Van English";
@@ -341,7 +342,7 @@ export default function AdminCMS() {
                                   <div className="sm:ml-5 rounded-b-xl border border-t-0 border-border bg-background p-4 sm:p-5 shadow-sm">
                                     <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
                                       <h4 className="text-xs font-semibold text-primary uppercase tracking-wider flex items-center gap-2">
-                                        <FileText className="h-3.5 w-3.5" /> Script / Instructies
+                                        <FileText className="h-3.5 w-3.5" /> {session.week_number === 2 && activeLang === "nl" ? "Çağla script" : "Script / Instructies"}
                                       </h4>
                                       <div className="flex w-full flex-wrap items-center gap-2 sm:w-auto">
                                         {hasTranslations && session.week_number === 3 ? (
@@ -640,7 +641,7 @@ export default function AdminCMS() {
                   </SelectContent>
                 </Select>
                 <span className="text-[10px] text-muted-foreground">
-                  {editLang === "nl" ? (sessions.find(s => s.id === selectedSessionId)?.week_number === 3 ? "Docentscript (NL)" : "Basistaal (NL)") : "Vertaling / versie"}
+                  {editLang === "nl" ? (sessions.find(s => s.id === selectedSessionId)?.week_number === 2 ? "Çağla script" : sessions.find(s => s.id === selectedSessionId)?.week_number === 3 ? "Docentscript (NL)" : "Basistaal (NL)") : "Vertaling / versie"}
                 </span>
               </div>
               <Textarea
@@ -653,7 +654,7 @@ export default function AdminCMS() {
                     setForm(f => ({ ...f, instructions_translations: { ...f.instructions_translations, [editLang]: e.target.value } }));
                   }
                 }}
-                placeholder={editLang === "nl" ? "Nederlandse instructies (basistaal)..." : `Vertaling of versie ${SCRIPT_LANGUAGES.find(l => l.code === editLang)?.label || editLang}...`}
+                placeholder={editLang === "nl" ? (sessions.find(s => s.id === selectedSessionId)?.week_number === 2 ? "Çağla script..." : "Nederlandse instructies (basistaal)...") : `Vertaling of versie ${SCRIPT_LANGUAGES.find(l => l.code === editLang)?.label || editLang}...`}
               />
             </div>
             <div><Label>Notities voor therapeut</Label><Textarea rows={2} value={form.notes_for_therapist} onChange={e => setForm(f => ({ ...f, notes_for_therapist: e.target.value }))} placeholder="Interne notities..." /></div>
