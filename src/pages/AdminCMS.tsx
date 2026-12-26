@@ -345,7 +345,7 @@ export default function AdminCMS() {
                                           <Tabs value={activeLang} onValueChange={v => setScriptLang(prev => ({ ...prev, [item.id]: v }))} className="w-full sm:w-auto">
                                             <TabsList className="grid h-9 w-full grid-cols-3 sm:w-[330px]" aria-label={`Scriptversies: ${item.title}`}>
                                               {availableLangs.map(lang => (
-                                                <TabsTrigger key={lang.code} value={lang.code} className="px-2 text-[11px] sm:text-xs">
+                                                <TabsTrigger key={lang.code} value={lang.code} className="px-2 text-sm">
                                                   {getScriptTabLabel(lang, session.week_number)}
                                                 </TabsTrigger>
                                               ))}
@@ -378,7 +378,7 @@ export default function AdminCMS() {
                                       </div>
                                     )}
                                     {scriptContent ? (
-                                      <div className="prose max-w-[68ch] mx-auto text-[17px] leading-[1.9] text-foreground break-words
+                                      <div className={cn(`prose max-w-[68ch] mx-auto text-[17px] leading-[1.9] text-foreground break-words
                                         [&_h1]:text-2xl [&_h1]:text-foreground
                                         [&_h2]:text-[22px] [&_h2]:leading-snug [&_h2]:font-bold [&_h2]:text-foreground [&_h2]:mt-8 [&_h2:first-child]:mt-0 [&_h2]:mb-5 [&_h2]:pb-3 [&_h2]:border-b [&_h2]:border-primary/20
                                         [&_h3]:text-[19px] [&_h3]:leading-snug [&_h3]:font-semibold [&_h3]:text-primary [&_h3]:mt-8 [&_h3]:mb-4
@@ -388,7 +388,16 @@ export default function AdminCMS() {
                                         [&_ul]:space-y-3 [&_ul]:my-5 [&_ul]:pl-5 [&_ol]:space-y-3 [&_ol]:my-5 [&_ol]:pl-5
                                         [&_li]:text-[17px] [&_li]:leading-[1.9] [&_li]:text-foreground [&_li]:pl-2 [&_li]:marker:text-primary
                                         [&_blockquote]:text-foreground [&_blockquote]:border-primary/30
-                                        [&_hr]:my-8 [&_hr]:border-primary/10">
+                                        [&_hr]:my-8 [&_hr]:border-primary/10`, session.week_number === 3 &&
+                                        "max-w-[60ch] !text-[18px] sm:!text-[19px] !leading-[1.95] py-2 sm:py-4 " +
+                                        "[&_p]:!text-[18px] sm:[&_p]:!text-[19px] [&_p]:!leading-[1.95] [&_p]:!mb-7 " +
+                                        "[&_li]:!text-[18px] sm:[&_li]:!text-[19px] [&_li]:!leading-[1.95] " +
+                                        "[&_em]:!text-[18px] sm:[&_em]:!text-[19px] [&_em]:!leading-[1.95] " +
+                                        "[&_h1]:!text-[28px] [&_h1]:!leading-snug [&_h1]:!mb-8 " +
+                                        "[&_h2]:!text-[24px] [&_h2]:!mt-12 [&_h2:first-child]:!mt-0 [&_h2]:!mb-6 " +
+                                        "[&_h3]:!text-[21px] [&_h3]:!mt-10 [&_h3]:!mb-5 " +
+                                        "[&_h4]:text-[19px] [&_h4]:text-foreground [&_h4]:mt-8 [&_h4]:mb-4 " +
+                                        "[&_ul]:!my-7 [&_ol]:!my-7 [&_hr]:!my-12 [&_blockquote_p:last-child]:!mb-0")}>
                                         <ReactMarkdown components={session.week_number === 0 ? {
                                           h2: ({ children }) => <h2>{highlightCoreKeywords(children)}</h2>,
                                           blockquote: ({ children }) => (
@@ -401,6 +410,12 @@ export default function AdminCMS() {
                                             const isTrainerCue = /^\*\*\[|^\*\*Niet voorlezen:/.test(source);
                                             return <p className={isTrainerCue ? "rounded-lg border-l-4 border-terracotta-500 bg-terracotta-50 px-4 py-3 !text-terracotta-900 [&_strong]:!text-terracotta-900" : undefined}>{isTrainerCue ? children : highlightCoreKeywords(children)}</p>;
                                           },
+                                        } : session.week_number === 3 ? {
+                                          blockquote: ({ children }) => (
+                                            <blockquote className="!border-l-4 !border-primary/50 rounded-r-xl bg-primary/5 px-4 py-5 sm:px-6 !not-italic before:!content-none after:!content-none [&_p]:before:!content-none [&_p]:after:!content-none">
+                                              {children}
+                                            </blockquote>
+                                          ),
                                         } : undefined}>{scriptContent}</ReactMarkdown>
                                       </div>
                                     ) : (
