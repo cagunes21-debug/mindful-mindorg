@@ -54,3 +54,9 @@
 
 - [x] Import all thirteen supplied sections alongside existing scripts, preserving titles and order; retain both existing Session Theme entries.
 - [x] Verify all fourteen saved originals and unchanged existing versions; every Week 6 dropdown opens the original in a real administrator browser session, with mobile display checked.
+
+# Week 7 English originals
+
+- [x] Import all fourteen supplied sections alongside existing versions, preserving titles and order; include the overview and theme under Exploring Challenging Relationships.
+- [x] Verify fourteen exact saved originals and unchanged versions; all fourteen Week 7 dropdowns open their originals with a real administrator on desktop, with mobile selector checked.
+- [ ] Complete Home Practice and add the Closing original: awaiting the remaining uploaded pages.
