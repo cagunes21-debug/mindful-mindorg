@@ -72,3 +72,9 @@
 - [x] Import the nineteen supplied sections alongside existing scripts, preserving titles and order; include preparation notes and overview under Welcome.
 - [x] Verify nineteen exact originals and preserved existing scripts; all nineteen selectors open using browser-only examples on desktop and mobile. Real account verification is blocked by missing administrator access.
 - [x] Complete Home Practice and add Closing with Just For Me; both saved originals match the upload, other versions are unchanged, and all twenty originals open in browser-only examples.
+
+# Week 2 English originals
+
+- [x] Import nine supplied originals, including the overview under Opening and partial Soft Landing, alongside unchanged Çağla scripts, titles and order.
+- [x] Verify nine exact saved originals and unchanged versions; all nine open with browser-only examples, including Çağla switching and mobile display.
+- [ ] Complete Soft Landing and remaining sections when the second part is supplied.
