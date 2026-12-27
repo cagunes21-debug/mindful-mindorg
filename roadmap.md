@@ -92,5 +92,5 @@
 # Traineroverzicht per oefening
 
 - [x] Add a compact trainer overview before the full script with goal, sequence, duration and explicit trainer cues.
-- [ ] Generate and save overviews from the existing scripts for all supplied course items without changing scripts or versions.
-- [ ] Verify the saved overviews and the desktop/mobile display in the content library.
+- [x] Generate and save overviews from the existing scripts for all 138 items with source text without changing scripts or versions; Self-Compassion Bracelets has no source text.
+- [x] Verify all 138 saved overviews, unchanged existing content, and desktop/mobile display using browser-only examples for the introduction, Week 3 tabs and Week 5 dropdown; real administrator-account verification remains unavailable.
