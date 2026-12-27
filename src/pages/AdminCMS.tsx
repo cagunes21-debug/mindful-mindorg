@@ -66,7 +66,7 @@ const SCRIPT_LANGUAGES = [
 function getScriptLanguages(weekNumber: number) {
   return SCRIPT_LANGUAGES.filter(lang => weekNumber === 3
     ? ["en", "nl_literal", "nl", "cagla"].includes(lang.code)
-    : lang.code !== "nl_literal" && (lang.code !== "en_original" || [4, 5, 9].includes(weekNumber)));
+    : lang.code !== "nl_literal" && (lang.code !== "en_original" || [4, 5, 6, 9].includes(weekNumber)));
 }
 
 function sessionLabel(weekNumber: number) {

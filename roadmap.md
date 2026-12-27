@@ -49,3 +49,8 @@
 - [x] Add the supplied fourteen retreat sections as English (original), preserving source text and timing (240 minutes).
 - [x] Display Retreat separately after Week 5 without renumbering the curriculum.
 - [x] Verify all fourteen retreat scripts, overview, placement and mobile selector with a real administrator account.
+
+# Week 6 English originals
+
+- [x] Import all thirteen supplied sections alongside existing scripts, preserving titles and order; retain both existing Session Theme entries.
+- [x] Verify all fourteen saved originals and unchanged existing versions; every Week 6 dropdown opens the original in a real administrator browser session, with mobile display checked.
