@@ -77,4 +77,4 @@
 
 - [x] Import nine supplied originals, including the overview under Opening and partial Soft Landing, alongside unchanged Çağla scripts, titles and order.
 - [x] Verify nine exact saved originals and unchanged versions; all nine open with browser-only examples, including Çağla switching and mobile display.
-- [ ] Complete Soft Landing and remaining sections when the second part is supplied.
+- [x] Complete Soft Landing and add the remaining nine sections, including Closing with How to Open Your Heart; ten exact originals and unchanged versions verified, and all eighteen selectors tested with browser-only examples.
