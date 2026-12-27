@@ -43,3 +43,9 @@
 - [x] Match and import the fourteen supplied sections alongside existing scripts without changing titles or order.
 - [x] Enable English (original) for Week 5; all fourteen saved texts match the source, and all existing versions remain unchanged.
 - [x] Check the live library (sign-in required); verify all fourteen selectors and existing versions with browser-local fixtures. A real administrator check remains blocked by the available account’s permissions.
+
+# Retreat
+
+- [x] Add the supplied fourteen retreat sections as English (original), preserving source text and timing (240 minutes).
+- [x] Display Retreat separately after Week 5 without renumbering the curriculum.
+- [x] Verify all fourteen retreat scripts, overview, placement and mobile selector with a real administrator account.

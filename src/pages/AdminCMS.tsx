@@ -66,7 +66,11 @@ const SCRIPT_LANGUAGES = [
 function getScriptLanguages(weekNumber: number) {
   return SCRIPT_LANGUAGES.filter(lang => weekNumber === 3
     ? ["en", "nl_literal", "nl", "cagla"].includes(lang.code)
-    : lang.code !== "nl_literal" && (lang.code !== "en_original" || [4, 5].includes(weekNumber)));
+    : lang.code !== "nl_literal" && (lang.code !== "en_original" || [4, 5, 9].includes(weekNumber)));
+}
+
+function sessionLabel(weekNumber: number) {
+  return weekNumber === 0 ? "Introductiesessie" : weekNumber === 9 ? "Retreat" : `Week ${weekNumber}`;
 }
 
 function getScriptLanguageLabel(lang: { code: string; label: string }, weekNumber: number) {
@@ -128,7 +132,8 @@ export default function AdminCMS() {
       supabase.from("msc_sessions").select("*").order("week_number", { ascending: true }),
       supabase.from("msc_items").select("*").order("sort_order", { ascending: true }),
     ]);
-    const s = (sessRes.data as MscSession[]) || [];
+    const s = ((sessRes.data as MscSession[]) || []).sort((a, b) =>
+      (a.week_number === 9 ? 5.5 : a.week_number) - (b.week_number === 9 ? 5.5 : b.week_number));
     const it = (itemsRes.data as MscItem[]) || [];
     setSessions(s);
     setItems(it);
@@ -264,7 +269,7 @@ export default function AdminCMS() {
                       <Card className={cn("transition-all hover:bg-muted/50", isOpen && "ring-1 ring-primary/20 bg-primary/5")}>
                         <CardContent className="p-3 flex items-center gap-3">
                           <ChevronRight className={cn("h-4 w-4 text-muted-foreground transition-transform shrink-0", isOpen && "rotate-90")} />
-                          <span className="text-sm font-medium">{session.week_number === 0 ? "Introductiesessie" : `Week ${session.week_number}`}</span>
+                          <span className="text-sm font-medium">{sessionLabel(session.week_number)}</span>
                           <span className="text-xs text-muted-foreground truncate flex-1 text-left">{session.title}</span>
                           <span className="text-xs text-muted-foreground flex items-center gap-1 shrink-0"><Clock className="h-3 w-3" /> {dur} min</span>
                           <Badge variant="secondary" className="text-xs">{allItems.length}</Badge>
@@ -480,7 +485,7 @@ export default function AdminCMS() {
                           );
                         })}
                         <Button variant="ghost" size="sm" className="w-full text-muted-foreground hover:text-foreground gap-2 mt-1" onClick={() => openCreate(session.id)}>
-                          <Plus className="h-3.5 w-3.5" /> Item toevoegen aan {session.week_number === 0 ? "introductiesessie" : `Week ${session.week_number}`}
+                          <Plus className="h-3.5 w-3.5" /> Item toevoegen aan {sessionLabel(session.week_number)}
                         </Button>
                       </div>
                     </CollapsibleContent>
@@ -510,7 +515,7 @@ export default function AdminCMS() {
                         <CardContent className="p-3 flex items-center gap-3">
                           <ChevronRight className={cn("h-4 w-4 text-muted-foreground transition-transform shrink-0", isOpen && "rotate-90")} />
                           <User className="h-4 w-4 text-blue-600 shrink-0" />
-                          <span className="text-sm font-medium">{session.week_number === 0 ? "Introductiesessie" : `Week ${session.week_number}`}</span>
+                          <span className="text-sm font-medium">{sessionLabel(session.week_number)}</span>
                           <span className="text-xs text-muted-foreground truncate flex-1 text-left">{session.title}</span>
                           <span className="text-xs text-muted-foreground flex items-center gap-1 shrink-0"><Clock className="h-3 w-3" /> {dur} min</span>
                           <Badge className="text-xs bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-300">{sItems.length}</Badge>
@@ -560,7 +565,7 @@ export default function AdminCMS() {
                         <BookOpen className={cn("h-5 w-5 shrink-0", hasWorkbook ? "text-primary" : "text-muted-foreground/40")} />
                         <div className="flex-1 min-w-0">
                           <div className="flex items-center gap-2">
-                            <span className="text-sm font-medium">{wn === 0 ? "Introductiesessie" : `Week ${wn}`}</span>
+                            <span className="text-sm font-medium">{sessionLabel(wn)}</span>
                             <span className="text-xs text-muted-foreground">{session.title}</span>
                           </div>
                           {hasWorkbook ? (
