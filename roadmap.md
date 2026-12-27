@@ -60,3 +60,9 @@
 - [x] Import all fourteen supplied sections alongside existing versions, preserving titles and order; include the overview and theme under Exploring Challenging Relationships.
 - [x] Verify fourteen exact saved originals and unchanged versions; all fourteen Week 7 dropdowns open their originals with a real administrator on desktop, with mobile selector checked.
 - [x] Confirm the supplied Home Practice ending and add the newly provided Closing original, including both poems; all fifteen originals open in the administrator browser.
+
+# Week 8 English originals
+
+- [x] Import all twelve supplied sections, overview and poems alongside existing versions without changing titles or order.
+- [x] Verify twelve exact saved originals and preserved existing versions; all twelve open in the administrator browser, with mobile selector checked.
+- [x] Leave bracelet and Home Practice items unchanged: the user confirmed no English originals are available.
