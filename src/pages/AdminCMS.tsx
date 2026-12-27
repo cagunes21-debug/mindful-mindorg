@@ -55,6 +55,7 @@ interface MscItem { id: string; session_id: string; title: string; type: string;
 
 const SCRIPT_LANGUAGES = [
   { code: "en_original", label: "🇬🇧 English (original)", flag: "🇬🇧" },
+  { code: "nl_original", label: "🇳🇱 Dutch (original)", flag: "🇳🇱" },
   { code: "en", label: "🇬🇧 EN", flag: "🇬🇧" },
   { code: "nl_literal", label: "🇳🇱 Letterlijke vertaling", flag: "🇳🇱" },
   { code: "nl", label: "🇳🇱 NL", flag: "🇳🇱" },
@@ -65,8 +66,8 @@ const SCRIPT_LANGUAGES = [
 
 function getScriptLanguages(weekNumber: number) {
   return SCRIPT_LANGUAGES.filter(lang => weekNumber === 3
-    ? ["en_original", "en", "nl_literal", "nl", "cagla"].includes(lang.code)
-    : lang.code !== "nl_literal" && (lang.code !== "en_original" || [1, 2, 4, 5, 6, 7, 8, 9].includes(weekNumber)));
+    ? ["en_original", "nl_original", "en", "nl_literal", "nl", "cagla"].includes(lang.code)
+    : lang.code !== "nl_literal" && (!["en_original", "nl_original"].includes(lang.code) || [1, 2, 4, 5, 6, 7, 8, 9].includes(weekNumber)));
 }
 
 function sessionLabel(weekNumber: number) {
@@ -380,7 +381,7 @@ export default function AdminCMS() {
                                             </SelectContent>
                                           </Select>
                                         ) : null}
-                                        <Button variant="ghost" size="sm" className="h-7 px-2 gap-1 text-xs text-muted-foreground" onClick={() => exportScriptPdf(item.title, scriptContent, activeLang, activeLang === "en_original" ? "English (original)" : undefined)} title="Download als PDF">
+                                        <Button variant="ghost" size="sm" className="h-7 px-2 gap-1 text-xs text-muted-foreground" onClick={() => exportScriptPdf(item.title, scriptContent, activeLang, activeLang === "en_original" ? "English (original)" : activeLang === "nl_original" ? "Dutch (original)" : undefined)} title="Download als PDF">
                                           <Download className="h-3.5 w-3.5" /> PDF
                                         </Button>
                                         <Button variant="ghost" size="sm" className="h-6 px-2 text-[10px] text-muted-foreground" onClick={() => toggleItemExpand(item.id)}>

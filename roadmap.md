@@ -83,3 +83,8 @@
 
 - [x] Add fourteen supplied sections and Beannacht to sixteen matching items as English (original); current scripts, titles and order preserved.
 - [x] Verify sixteen exact saved originals and unchanged base/other versions; fourteen sections open and all five tabs switch in browser-only fixtures on desktop and mobile. Real-account verification unavailable because the current account is not an administrator; the tabs fit mobile, though the wider admin page still overflows.
+
+# Dutch (original) for the whole course
+
+- [ ] Translate all 134 English originals into Dutch and save them as a separate Dutch (original) version beside the existing scripts.
+- [ ] Verify structure, unchanged existing versions and the version selector in the browser.
