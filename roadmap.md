@@ -78,3 +78,8 @@
 - [x] Import nine supplied originals, including the overview under Opening and partial Soft Landing, alongside unchanged Çağla scripts, titles and order.
 - [x] Verify nine exact saved originals and unchanged versions; all nine open with browser-only examples, including Çağla switching and mobile display.
 - [x] Complete Soft Landing and add the remaining nine sections, including Closing with How to Open Your Heart; ten exact originals and unchanged versions verified, and all eighteen selectors tested with browser-only examples.
+
+# Week 3 English originals
+
+- [x] Add fourteen supplied sections and Beannacht to sixteen matching items as English (original); current scripts, titles and order preserved.
+- [x] Verify sixteen exact saved originals and unchanged base/other versions; fourteen sections open and all five tabs switch in browser-only fixtures on desktop and mobile. Real-account verification unavailable because the current account is not an administrator; the tabs fit mobile, though the wider admin page still overflows.

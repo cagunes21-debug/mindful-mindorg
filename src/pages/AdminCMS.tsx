@@ -65,7 +65,7 @@ const SCRIPT_LANGUAGES = [
 
 function getScriptLanguages(weekNumber: number) {
   return SCRIPT_LANGUAGES.filter(lang => weekNumber === 3
-    ? ["en", "nl_literal", "nl", "cagla"].includes(lang.code)
+    ? ["en_original", "en", "nl_literal", "nl", "cagla"].includes(lang.code)
     : lang.code !== "nl_literal" && (lang.code !== "en_original" || [1, 2, 4, 5, 6, 7, 8, 9].includes(weekNumber)));
 }
 
@@ -360,7 +360,7 @@ export default function AdminCMS() {
                                       <div className="flex w-full flex-wrap items-center gap-2 sm:w-auto">
                                         {hasTranslations && session.week_number === 3 ? (
                                           <Tabs value={activeLang} onValueChange={v => setScriptLang(prev => ({ ...prev, [item.id]: v }))} className="w-full sm:w-auto">
-                                            <TabsList className="grid h-auto w-full grid-cols-2 gap-1 sm:grid-cols-4" aria-label={`Scriptversies: ${item.title}`}>
+                                            <TabsList className="grid h-auto w-full grid-cols-2 gap-1 sm:grid-cols-3" aria-label={`Scriptversies: ${item.title}`}>
                                               {availableLangs.map(lang => (
                                                 <TabsTrigger key={lang.code} value={lang.code} className="px-2 text-sm">
                                                   {getScriptTabLabel(lang, session.week_number)}
