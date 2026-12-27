@@ -49,6 +49,7 @@ const SelfCompassionQuestionnaire = lazy(() => import("./pages/SelfCompassionQue
 const MscMaterialsLibrary = lazy(() => import("./pages/MscMaterialsLibrary"));
 const MscSessionBuilder = lazy(() => import("./pages/MscSessionBuilder"));
 const AdminCMS = lazy(() => import("./pages/AdminCMS"));
+const CoursePoems = lazy(() => import("./pages/CoursePoems"));
 const TrainingPage = lazy(() => import("./pages/TrainingPage"));
 const ClientProfilePage = lazy(() => import("./pages/ClientProfilePage"));
 const MindfulSelfCompassion = lazy(() => import("./pages/MindfulSelfCompassion"));
@@ -123,6 +124,7 @@ const App = () => (
                 
                 
                 <Route path="/admin-cms" element={<ProtectedRoute requireAdmin><AdminCMS /></ProtectedRoute>} />
+                <Route path="/admin/poems" element={<ProtectedRoute requireAdmin><CoursePoems /></ProtectedRoute>} />
                 
                 {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
                 <Route path="*" element={<NotFound />} />

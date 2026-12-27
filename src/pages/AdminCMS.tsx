@@ -1,6 +1,6 @@
 import { Children, useState, useEffect, useMemo, type ReactNode } from "react";
 import ReactMarkdown from "react-markdown";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
@@ -210,6 +210,7 @@ export default function AdminCMS() {
               <h1 className="text-2xl font-light text-foreground">Content Library</h1>
               <p className="text-muted-foreground text-sm mt-1">Voeg content één keer toe, gebruik het voor groep én individueel</p>
             </div>
+            <Button variant="outline" size="sm" asChild><Link to="/admin/poems"><BookOpen className="mr-2 h-4 w-4" />Poems</Link></Button>
             <Button variant="outline" size="sm" onClick={() => navigate("/admin/msc-builder")} className="gap-2">
               <Layers className="h-4 w-4" /> Session Planner
             </Button>
