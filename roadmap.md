@@ -86,5 +86,5 @@
 
 # Dutch (original) for the whole course
 
-- [ ] Translate all 134 English originals into Dutch and save them as a separate Dutch (original) version beside the existing scripts.
-- [ ] Verify structure, unchanged existing versions and the version selector in the browser.
+- [x] Translate all 134 English originals into Dutch and save them as a separate Dutch (original) version beside the existing scripts.
+- [x] Verify 134 saved translations with matching line structure and unchanged existing versions; Week 3 tab and Week 5 dropdown open Dutch (original) with the real saved texts in a browser using stubbed data, six tabs fit on mobile. Translations are AI-made and not proofread by a person.
