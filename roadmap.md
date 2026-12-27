@@ -37,3 +37,9 @@
 - [x] Make English (original) available beside existing versions, including items with no base script.
 - [x] Verify all eleven originals match the imported text and all existing versions remain unchanged; check switching and PDF download with browser-local fixtures. Real administrator-session verification is blocked by the requester account's permissions.
 - [ ] Complete the closing excerpt: the upload ends after “But the Skin Horse only smiled”; awaiting the remaining source text.
+
+# Week 5 English originals
+
+- [x] Match and import the fourteen supplied sections alongside existing scripts without changing titles or order.
+- [x] Enable English (original) for Week 5; all fourteen saved texts match the source, and all existing versions remain unchanged.
+- [x] Check the live library (sign-in required); verify all fourteen selectors and existing versions with browser-local fixtures. A real administrator check remains blocked by the available account’s permissions.

@@ -66,7 +66,7 @@ const SCRIPT_LANGUAGES = [
 function getScriptLanguages(weekNumber: number) {
   return SCRIPT_LANGUAGES.filter(lang => weekNumber === 3
     ? ["en", "nl_literal", "nl", "cagla"].includes(lang.code)
-    : lang.code !== "nl_literal" && (lang.code !== "en_original" || weekNumber === 4));
+    : lang.code !== "nl_literal" && (lang.code !== "en_original" || [4, 5].includes(weekNumber)));
 }
 
 function getScriptLanguageLabel(lang: { code: string; label: string }, weekNumber: number) {
