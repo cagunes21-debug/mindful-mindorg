@@ -71,4 +71,4 @@
 
 - [x] Import the nineteen supplied sections alongside existing scripts, preserving titles and order; include preparation notes and overview under Welcome.
 - [x] Verify nineteen exact originals and preserved existing scripts; all nineteen selectors open using browser-only examples on desktop and mobile. Real account verification is blocked by missing administrator access.
-- [ ] Add Closing when the remaining source text is supplied; the uploaded guide ends during Home Practice.
+- [x] Complete Home Practice and add Closing with Just For Me; both saved originals match the upload, other versions are unchanged, and all twenty originals open in browser-only examples.
