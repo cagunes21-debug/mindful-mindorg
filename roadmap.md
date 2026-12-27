@@ -30,3 +30,10 @@
 - [x] Add a direct Dutch translation of each current English script as a separate version, preserving existing texts.
 - [x] Rename the current Dutch version to Docentscript and display four tabs in the existing Week 3 exercises.
 - [x] Verify all 16 saved translations and unchanged original scripts; test independent tab switching and desktop/mobile display using browser-local fixtures. Real administrator-session verification remains blocked by the requester account's permissions.
+
+# Week 4 English originals
+
+- [x] Match and import all eleven supplied outline sections without replacing existing scripts, titles or order.
+- [x] Make English (original) available beside existing versions, including items with no base script.
+- [x] Verify all eleven originals match the imported text and all existing versions remain unchanged; check switching and PDF download with browser-local fixtures. Real administrator-session verification is blocked by the requester account's permissions.
+- [ ] Complete the closing excerpt: the upload ends after “But the Skin Horse only smiled”; awaiting the remaining source text.

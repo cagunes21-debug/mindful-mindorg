@@ -3,7 +3,7 @@ import jsPDF from "jspdf";
 /**
  * Export a script/instructions markdown as a formatted PDF.
  */
-export function exportScriptPdf(title: string, markdownContent: string, lang: string) {
+export function exportScriptPdf(title: string, markdownContent: string, lang: string, versionLabel?: string) {
   const doc = new jsPDF({ unit: "mm", format: "a4" });
   const pageWidth = doc.internal.pageSize.getWidth();
   const pageHeight = doc.internal.pageSize.getHeight();
@@ -146,7 +146,7 @@ export function exportScriptPdf(title: string, markdownContent: string, lang: st
     doc.setFont("helvetica", "normal");
     doc.setFontSize(8);
     doc.setTextColor(150, 150, 150);
-    doc.text(`${title} — ${lang.toUpperCase()}`, margin, pageHeight - 10);
+    doc.text(`${title} — ${versionLabel || lang.toUpperCase()}`, margin, pageHeight - 10);
     doc.text(`${i} / ${totalPages}`, pageWidth - margin, pageHeight - 10, { align: "right" });
     doc.setTextColor(0, 0, 0);
   }

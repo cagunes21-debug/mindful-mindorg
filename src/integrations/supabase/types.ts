@@ -1445,6 +1445,28 @@ export type Database = {
         }
         Relationships: []
       }
+      week4_original_script_import: {
+        Row: {
+          base_hash: string
+          item_id: string
+          original_script: string
+          translations_hash: string
+        }
+        ComputedFields: never
+        Insert: {
+          base_hash: string
+          item_id: string
+          original_script: string
+          translations_hash: string
+        }
+        Update: {
+          base_hash?: string
+          item_id?: string
+          original_script?: string
+          translations_hash?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       customers: {

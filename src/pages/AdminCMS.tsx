@@ -54,6 +54,7 @@ interface MscSession { id: string; week_number: number; title: string; descripti
 interface MscItem { id: string; session_id: string; title: string; type: string; duration_minutes: number; is_optional: boolean; is_system: boolean; sort_order: number; instructions_markdown: string | null; notes_for_therapist: string | null; tags: string[] | null; available_for: string; instructions_translations: Record<string, string> | null; }
 
 const SCRIPT_LANGUAGES = [
+  { code: "en_original", label: "🇬🇧 English (original)", flag: "🇬🇧" },
   { code: "en", label: "🇬🇧 EN", flag: "🇬🇧" },
   { code: "nl_literal", label: "🇳🇱 Letterlijke vertaling", flag: "🇳🇱" },
   { code: "nl", label: "🇳🇱 NL", flag: "🇳🇱" },
@@ -61,6 +62,12 @@ const SCRIPT_LANGUAGES = [
   { code: "es", label: "🇪🇸 ES", flag: "🇪🇸" },
   { code: "tr", label: "🇹🇷 TR", flag: "🇹🇷" },
 ];
+
+function getScriptLanguages(weekNumber: number) {
+  return SCRIPT_LANGUAGES.filter(lang => weekNumber === 3
+    ? ["en", "nl_literal", "nl", "cagla"].includes(lang.code)
+    : lang.code !== "nl_literal" && (lang.code !== "en_original" || weekNumber === 4));
+}
 
 function getScriptLanguageLabel(lang: { code: string; label: string }, weekNumber: number) {
   if (weekNumber === 2 && lang.code === "nl") return "🌿 Çağla script";
@@ -287,9 +294,9 @@ export default function AdminCMS() {
                                       const trans = (item.instructions_translations as Record<string, any>) || {};
                                        const rawSlides = trans._slides;
                                        const slidesArray: { folder: string; count: number; title?: string }[] = Array.isArray(rawSlides) ? rawSlides : rawSlides ? [rawSlides] : [];
-                                       const scriptLanguages = SCRIPT_LANGUAGES.filter(l => session.week_number === 3 ? ["en", "nl_literal", "nl", "cagla"].includes(l.code) : l.code !== "nl_literal");
-                                       const langFlags = scriptLanguages.filter(l => l.code === "nl" || trans[l.code]).map(l => l.flag);
-                                       const hasScript = !!item.instructions_markdown;
+                                       const scriptLanguages = getScriptLanguages(session.week_number);
+                                       const langFlags = scriptLanguages.filter(l => l.code === "nl" ? !!item.instructions_markdown : !!trans[l.code]).map(l => l.flag);
+                                       const hasScript = scriptLanguages.some(l => l.code === "nl" ? !!item.instructions_markdown : !!trans[l.code]);
                                        const hasSlides = slidesArray.length > 0;
                                       if (!hasScript && !hasSlides) return null;
                                       return (
@@ -329,13 +336,14 @@ export default function AdminCMS() {
                                   </div>
                                 </CardContent>
                               </Card>
-                              {expandedItems.has(item.id) && item.instructions_markdown && (() => {
+                              {expandedItems.has(item.id) && (() => {
                                 const rawTranslations = (item.instructions_translations as Record<string, any>) || {};
                                 const translations = Object.fromEntries(Object.entries(rawTranslations).filter(([k]) => !k.startsWith("_"))) as Record<string, string>;
-                                const activeLang = scriptLang[item.id] || (session.week_number === 3 && translations.en ? "en" : "nl");
+                                const availableLangs = getScriptLanguages(session.week_number).filter(l => l.code === "nl" ? !!item.instructions_markdown : !!translations[l.code]);
+                                const activeLang = scriptLang[item.id] || (session.week_number === 3 && translations.en ? "en" : item.instructions_markdown ? "nl" : availableLangs[0]?.code || "nl");
                                 const hasTranslations = Object.keys(translations).length > 0;
                                 const scriptContent = activeLang === "nl" ? item.instructions_markdown : (translations[activeLang] || "");
-                                const availableLangs = SCRIPT_LANGUAGES.filter(l => (session.week_number === 3 ? ["en", "nl_literal", "nl", "cagla"].includes(l.code) : l.code !== "nl_literal") && (l.code === "nl" || translations[l.code]));
+                                if (!availableLangs.length) return null;
                                 return (
                                 <div className="sm:ml-6 sm:mr-2 -mt-1 relative">
                                   <div className="absolute left-0 top-0 bottom-4 w-px bg-primary/20" />
@@ -357,7 +365,7 @@ export default function AdminCMS() {
                                           </Tabs>
                                         ) : hasTranslations ? (
                                           <Select value={activeLang} onValueChange={v => setScriptLang(prev => ({ ...prev, [item.id]: v }))}>
-                                            <SelectTrigger className="h-7 w-[190px] text-xs" aria-label={`Scriptversie: ${item.title}`}>
+                                            <SelectTrigger className="h-7 w-[240px] max-w-full text-xs" aria-label={`Scriptversie: ${item.title}`}>
                                               <SelectValue />
                                             </SelectTrigger>
                                             <SelectContent>
@@ -367,7 +375,7 @@ export default function AdminCMS() {
                                             </SelectContent>
                                           </Select>
                                         ) : null}
-                                        <Button variant="ghost" size="sm" className="h-7 px-2 gap-1 text-xs text-muted-foreground" onClick={() => exportScriptPdf(item.title, scriptContent, activeLang)} title="Download als PDF">
+                                        <Button variant="ghost" size="sm" className="h-7 px-2 gap-1 text-xs text-muted-foreground" onClick={() => exportScriptPdf(item.title, scriptContent, activeLang, activeLang === "en_original" ? "English (original)" : undefined)} title="Download als PDF">
                                           <Download className="h-3.5 w-3.5" /> PDF
                                         </Button>
                                         <Button variant="ghost" size="sm" className="h-6 px-2 text-[10px] text-muted-foreground" onClick={() => toggleItemExpand(item.id)}>
@@ -635,7 +643,7 @@ export default function AdminCMS() {
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
-                    {SCRIPT_LANGUAGES.filter(lang => lang.code !== "nl_literal" || sessions.find(s => s.id === selectedSessionId)?.week_number === 3).map(lang => (
+                    {getScriptLanguages(sessions.find(s => s.id === selectedSessionId)?.week_number ?? -1).map(lang => (
                       <SelectItem key={lang.code} value={lang.code}>{getScriptLanguageLabel(lang, sessions.find(s => s.id === selectedSessionId)?.week_number ?? -1)}</SelectItem>
                     ))}
                   </SelectContent>

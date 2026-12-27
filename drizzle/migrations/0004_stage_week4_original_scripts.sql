@@ -1,0 +1,1 @@
+CREATE TABLE public.week4_original_script_import (item_id uuid PRIMARY KEY, original_script text NOT NULL, base_hash text NOT NULL, translations_hash text NOT NULL); GRANT ALL ON public.week4_original_script_import TO service_role; ALTER TABLE public.week4_original_script_import ENABLE ROW LEVEL SECURITY;

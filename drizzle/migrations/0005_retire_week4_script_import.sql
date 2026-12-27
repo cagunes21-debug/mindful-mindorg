@@ -1,0 +1,1 @@
+COMMENT ON TABLE public.week4_original_script_import IS 'DEPRECATED: completed Week 4 English originals import; private preservation audit only.';
