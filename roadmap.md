@@ -66,3 +66,9 @@
 - [x] Import all twelve supplied sections, overview and poems alongside existing versions without changing titles or order.
 - [x] Verify twelve exact saved originals and preserved existing versions; all twelve open in the administrator browser, with mobile selector checked.
 - [x] Leave bracelet and Home Practice items unchanged: the user confirmed no English originals are available.
+
+# Week 1 English originals
+
+- [x] Import the nineteen supplied sections alongside existing scripts, preserving titles and order; include preparation notes and overview under Welcome.
+- [x] Verify nineteen exact originals and preserved existing scripts; all nineteen selectors open using browser-only examples on desktop and mobile. Real account verification is blocked by missing administrator access.
+- [ ] Add Closing when the remaining source text is supplied; the uploaded guide ends during Home Practice.
