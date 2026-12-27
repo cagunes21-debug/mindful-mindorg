@@ -24,6 +24,7 @@ import {
 } from "lucide-react";
 import { exportScriptPdf } from "@/components/admin/exportScriptPdf";
 import SlideViewer from "@/components/admin/SlideViewer";
+import TrainerOverview from "@/components/admin/TrainerOverview";
 import { cn } from "@/lib/utils";
 import EnrollmentContentManager from "@/components/admin/EnrollmentContentManager";
 
@@ -389,6 +390,12 @@ export default function AdminCMS() {
                                         </Button>
                                       </div>
                                     </div>
+                                    <TrainerOverview
+                                      value={rawTranslations._trainer_overview}
+                                      title={item.title}
+                                      typeLabel={MSC_ITEM_TYPES[item.type] || item.type}
+                                      durationMinutes={item.duration_minutes}
+                                    />
                                     {session.week_number === 0 && (
                                       <div className="max-w-[68ch] mx-auto mb-6 flex flex-wrap gap-2 text-sm" aria-label="Kleurlegenda voor het script">
                                         <span className="rounded-lg border border-sage-300 bg-sage-50 px-3 py-2 text-sage-900"><strong>Groen · Zeg:</strong> spreek deze tekst uit</span>

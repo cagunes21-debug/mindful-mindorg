@@ -8,3 +8,4 @@
 - Highlight core-element keywords within introduction headings and paragraph text at render time. Why: the accents must preserve Markdown and the spoken-text versus trainer-cue colors.
 
 - Session 3 keeps the existing Dutch teacher script in `instructions_markdown` (Docentscript), English in `instructions_translations.en`, the direct Dutch translation of English in `instructions_translations.nl_literal`, and the existing personal script in `instructions_translations.cagla`. Why: add a faithful translation without overwriting any existing script or other translation.
+- Store each content-library trainer overview as a JSON string in `instructions_translations._trainer_overview`; underscore-prefixed keys are internal metadata, not selectable script versions. Why: keep the trainer-only summary beside the item without changing scripts or exposing it as a language.

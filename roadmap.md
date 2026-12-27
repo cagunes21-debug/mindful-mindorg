@@ -88,3 +88,9 @@
 
 - [x] Translate all 134 English originals into Dutch and save them as a separate Dutch (original) version beside the existing scripts.
 - [x] Verify 134 saved translations with matching line structure and unchanged existing versions; Week 3 tab and Week 5 dropdown open Dutch (original) with the real saved texts in a browser using stubbed data, six tabs fit on mobile. Translations are AI-made and not proofread by a person.
+
+# Traineroverzicht per oefening
+
+- [x] Add a compact trainer overview before the full script with goal, sequence, duration and explicit trainer cues.
+- [ ] Generate and save overviews from the existing scripts for all supplied course items without changing scripts or versions.
+- [ ] Verify the saved overviews and the desktop/mobile display in the content library.
