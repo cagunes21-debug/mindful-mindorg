@@ -1,0 +1,110 @@
+{
+  "version": 1,
+  "run_id": "01a2c279-311e-78a4-9502-10deeb1b4680",
+  "refreshed_at": "2026-12-29T15:45:59.485196916Z",
+  "nudged_at": "2026-12-29T15:34:28.473Z",
+  "title": "Next steps toward \"meer innerlijke rust\"",
+  "period": "22 to 29 December 2026",
+  "window": {
+    "from": "2026-12-22",
+    "to": "2026-12-29",
+    "visits": 26
+  },
+  "reports": [],
+  "steps": [
+    {
+      "id": "charge-the-advertised-price",
+      "lane": "required",
+      "title": "Make the payment link charge the price the Agenda shows",
+      "status": "open",
+      "problem": "Early bird sign-ups can be asked to pay more than the Agenda says",
+      "cause": "The Agenda shows the \"Early bird\" price, but the payment link always picks one fixed price per training, so people see a different amount when they go to pay.",
+      "kind": "change",
+      "source": "dreaming",
+      "target": {
+        "metric": "Mensen die de betaling afronden, per maand",
+        "window_days": 30
+      },
+      "cta": "Fix the payment price",
+      "change": "Use one price per training for the Agenda, the payment link, the email and Financiën.",
+      "message": "Make the payment link charge the same price the Agenda showed when someone signed up, Early bird included, and show the amount actually paid in the payment confirmation. Today the link picks one fixed price per training name. Step charge-the-advertised-price in .lovable/north-star/next-steps.json.",
+      "context": "Finding 462SSUDTWUL5YWNA. Files: src/components/RegistrationForm.tsx, src/components/admin/AdminFinanceSection.tsx, src/pages/Agenda.tsx, supabase/functions/create-payment-link/index.ts. Fix: give each payable offer a stable server-side identity and price source for the advertised price, checkout selection and Financiën reference, and use the actual checkout amount in payment confirmations. The code confirms it: Agenda passes the early bird price as display text only, and create-payment-link chooses a fixed price ID from the training name alone, so an early bird sign-up gets the full price, and a training name that matches no entry gets no payment link at all. Large change: plan it with the user first."
+    },
+    {
+      "id": "close-full-trainings-for-signup",
+      "lane": "required",
+      "title": "Stop sign-ups for trainings that have no places left",
+      "status": "open",
+      "problem": "Visitors can sign up for a training that is already full",
+      "cause": "Your Agenda shows \"Vol\" when places run out, but the public Agenda keeps the sign-up button open until you also mark the training full by hand.",
+      "kind": "change",
+      "source": "dreaming",
+      "cta": "Close full trainings",
+      "change": "Use one rule for both Agendas: sign-up closes when places run out or you close it.",
+      "message": "Make the public Agenda close sign-up for a training as soon as no places are left, using the same rule as my own Agenda, while keeping my switch to close a training by hand. Step close-full-trainings-for-signup in .lovable/north-star/next-steps.json.",
+      "context": "Finding 7ANLO3Z7KXTLGHWX. Files: src/components/admin/AgendaSection.tsx, src/pages/Agenda.tsx. Fix: have both Agenda views use one availability rule that combines the manual closure switch and the remaining places. The code confirms the public Agenda disables the button only on the stored full flag. Related, separate finding ZDUH6R2PPEMDJC3J: places may be counted against the wrong start date, so check the remaining-places count this rule reads."
+    },
+    {
+      "id": "connect-mindful-mind-domain",
+      "lane": "launch",
+      "title": "Finish connecting mindful-mind.org at your domain provider",
+      "status": "open",
+      "why": "All 4 of your web addresses are still waiting for their settings, and 0 of 26 visits this week opened a public page.",
+      "problem": "People who type your own web address don't reach your site",
+      "cause": "mindful-mind.org and mindfullifebarcelona.com, with and without www, still wait for their settings at your domain provider, so they open nothing.",
+      "kind": "change",
+      "source": "code",
+      "cta": "Finish the domain setup",
+      "change": "Add the records Lovable lists at your domain provider, so your own address opens the site.",
+      "message": "Help me finish connecting mindful-mind.org and mindfullifebarcelona.com, with and without www: all four still wait for their settings. Show me which records to add at my domain provider and check them. Step connect-mindful-mind-domain in .lovable/north-star/next-steps.json.",
+      "context": "Publish state: published and public, last published 2026-12-27. Custom domains awaiting DNS: mindful-mind.org, www.mindful-mind.org, mindfullifebarcelona.com, www.mindfullifebarcelona.com. Visits 22 to 29 Dec 2026: 26, all on the admin and login pages, 0 public page views. The plan includes a custom domain. Confirmation emails are sent from the mindful-mind.org address, so check that the domain stays verified for sending email too."
+    },
+    {
+      "id": "run-deep-security-scan",
+      "lane": "launch",
+      "title": "Run a deep security scan",
+      "status": "open",
+      "problem": "Your site keeps clients' personal notes but has never had a deep check",
+      "cause": "Visitors sign up and clients sign in to see their own material, and no deep security scan has run yet to check that nobody can see someone else's.",
+      "kind": "change",
+      "source": "security-scan",
+      "cta": "Run a security scan",
+      "change": "Run a deep scan of who can see and change what, so you can fix anything it finds first.",
+      "message": "Run a deep security scan of my app: it keeps sign-ups, client profiles and session notes, and clients sign in. No deep scan has run yet. Step run-deep-security-scan in .lovable/north-star/next-steps.json.",
+      "context": "Last deep security scan: never. The app signs people in (participants, clients, admin) and keeps registrations, client profiles and session notes."
+    },
+    {
+      "id": "check-app-for-bugs",
+      "lane": "launch",
+      "title": "Check the app for bugs",
+      "status": "open",
+      "problem": "Your app hasn't had a bug check yet",
+      "cause": "A check looks through the whole app and lists what is broken, so you can pick what to fix.",
+      "kind": "change",
+      "source": "qa-review",
+      "cta": "Check for bugs",
+      "change": "Run a bug check of the whole app, then choose which problems to fix first.",
+      "message": "Check my app for bugs and list what you find, so I can choose what to fix. Step check-app-for-bugs in .lovable/north-star/next-steps.json.",
+      "context": "QA review: never ran, due; 361 files in the project. The app keeps data in a backend and signs people in. Use the check-for-bugs skill."
+    },
+    {
+      "id": "list-trainings-in-msc-directory",
+      "lane": "reach",
+      "title": "List your MSC start dates in the official MSC course directory",
+      "status": "open",
+      "why": "0 of 26 visits this week opened a public page; all 26 were on the admin and login pages.",
+      "problem": "Nobody outside your team visited your site this week",
+      "cause": "People looking for a Mindful Self-Compassion course search course directories, and nothing there leads them to your Agenda yet.",
+      "kind": "change",
+      "source": "growth",
+      "target": {
+        "metric": "Mensen die de betaling afronden, per maand",
+        "window_days": 30
+      },
+      "cta": "List your MSC dates",
+      "change": "Add each upcoming 8-week MSC start date to the MSC teacher directory with a link to your Agenda.",
+      "message": "Help me list my upcoming 8-week MSC trainings in the official Mindful Self-Compassion course directory, with a short description and a link to my Agenda. My site had no public visits this week. Ask me which dates and languages to list. Step list-trainings-in-msc-directory in .lovable/north-star/next-steps.json.",
+      "context": "Visits 22 to 29 Dec 2026: 26, all on the admin and login pages, 0 public page views; 8 visits the week before. Sources: 24 direct, 2 from a search engine. No marketing documents exist yet. Use the marketing skill to confirm the directory is the best channel now and to write the listing. Do this after the domain step, so the listing can use the business's own address."
+    }
+  ]
+}
